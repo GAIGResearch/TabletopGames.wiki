@@ -1,0 +1,1 @@
+Which are those (human, random, AI) and what do they do.
