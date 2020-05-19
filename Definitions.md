@@ -1,4 +1,4 @@
-Board games
+#Board games
 - **Action**: Independent unit of game logic that modifies slightly a given game state towards a specific effect. Actions are performed by players and can be used by the game engine as well if appropriate to simplify code. _Examples:_ player draws a card; player moves their pawn.
 - **Rule**: Unit of game logic part of a game flow graph. It modifies slightly a given game state towards a specific effect and informs of the success of the execution, which affects the flow through the game graph. Rules are executed by the game engine after player actions. _Examples:_ trigger a specific game event; decide which player plays next; check end of game conditions; shuffle a deck of cards, reveal the top card and apply its effect to a random player.
 - **Turn order**:
@@ -8,7 +8,7 @@ Board games
   - **Dice**:
 etc.
 
-Framework
+#Framework
 - **Player**: Human, random or an Artificial Intelligence agent interacting with the game and performing actions.
 - **Game loop**: Found in the core.Game.java class, controls execution of a game and links all objects by repeatedly computing observations from the game state, asking players for actions and sending the actions to the forward model; the loop is broken when it is informed the game is over and the result of game (and winners/losers) are reported.
 - **Game state**: Player independent. A container of all components in the game and any other variables describing a moment in time.
