@@ -15,6 +15,6 @@ Framework
 - **Observation**: Player specific. A reduced game state which includes only those components (or parts of the components) which are visible (or observable) to the player receiving the observation.
 - **Forward model**: Performs actions requested by the players and executes any other game rules to modify a given game state, encompassing all logic of the game.
 - **GUI**: Graphical user interface, displays game states and allows human interaction.
-- **Game parameters**:
-- **Game data**:
-- **Constants**:
+- **Game parameters**: Numbers that are specific to a game and control various functionality (e.g. number of cards a player has to draw in their turn; number of bad things that happen to the player).
+- **Game data**: Information at the basis of the game that allows the creation of components, stored in Json files and read automatically by the component classes (e.g. card definitions - names, effects, counts; tile patterns; board nodes connections).
+- **Constants**: Contains caches of hashes of string keys for the game, categorical variable definitions or any other constant definitions.
