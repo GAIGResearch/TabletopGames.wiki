@@ -1,6 +1,8 @@
-# Implement core classes
+# Getting started
 
-Create a new package for the game with the same name (e.g. "pandemic"). Here, define all the following steps:
+To get started, create a new package for the game with the same name (e.g. "pandemic"). Then follow these steps:
+
+## Define basic game information and data
 
 1. **GameParameters** 
  - What are the parameters (numerical configuration) for the game? e.g. number of cards a player has to draw in their turn, number of bad things that happen to the player etc.)
@@ -19,6 +21,10 @@ Create a new package for the game with the same name (e.g. "pandemic"). Here, de
  - Create a game state class (e.g. `"pandemic.PandemicGameState.java"`) extending the `core.AbstractGameState.java` class.
  - Add an inner-class enum in your game state class containing all of your game-specific phases (you can make use of the public ones in core.gamephase.DefaultGamePhase.java). 
  - If your game doesn't start in the "Main" phase, initialise the `gamePhase` variable (from the super class) in your game state constructor accordingly.
+
+
+## Implement core classes
+
 6. **GameState** 
  - In your game state class, implement the `setComponents()` method. This initialises all of the components part of your game state. 
  - If using external data (e.g. json files), retrieve the components and add them to variables in the game state class, together with any new empty components required (e.g. discard decks).
@@ -37,8 +43,10 @@ Create a new package for the game with the same name (e.g. "pandemic"). Here, de
  - Initialise all elements (GUI, game state, forward model etc.)
  - Call super class main game loop
 
-Run your Game.main class!
-
-# Implement game-specific actions and/or rules
+## Implement game-specific actions and/or rules
 
 - Actions extend the `core.actions.IAction.java` interface. 
+
+## Run!
+
+Run your Game.main class!
