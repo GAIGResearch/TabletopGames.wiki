@@ -1,5 +1,3 @@
-# Getting started
-
 To get started, create a new package for the game with the same name (e.g. "pandemic"). Then follow these steps:
 
 ## Define basic game information and data
