@@ -1,4 +1,4 @@
-To get started, create a new package for the game with the same name (e.g. "pandemic"). Then follow these steps:
+To get started, create a new package for the game with the same name in the `games` package (e.g. `"games.pandemic"`). Then follow these steps:
 
 ## Define basic game information and data
 
