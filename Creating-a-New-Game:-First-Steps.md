@@ -45,7 +45,11 @@ To get started, create a new package for the game with the same name (e.g. "pand
 
 ## Implement game-specific actions and/or rules
 
-- Actions extend the `core.actions.AbstractAction.java` interface. 
+- Actions extend the `core.actions.AbstractAction.java` abstract class (or any of the generic actions available in the `core.actions` package). 
+- Implement the `execute(AbstractGameState gameState)` method, which should modify the given game state according to the purpose of the action, and return true if the action was executed successfully, or false otherwise.
+- Implement the `copy()` method, copying all variables in your class. **Do not** hold any references in your actions, primitive types only! This is important for the correct objects to be updated by the AI when copying game states (use the `AbstractGameState.getComponentById(int componentId)` method to retrieve components, passing the `Component.getComponentId()` method result as a parameter).
+- If your action requires a card to be played, implement the `getCard(AbstractGameState gameState)` method as well, which should return the card used for this action (usually discarded afterwards).
+- Override the `equals`, `hashCode` and `toString` methods, including all variables in your class in the implementations and a short informative message in the toString method.
 
 ## Run!
 
