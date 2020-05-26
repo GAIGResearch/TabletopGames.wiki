@@ -3,12 +3,13 @@ To get started, create a new package for the game with the same name (e.g. "pand
 ## Define basic game information and data
 
 1. **GameParameters** 
- - What are the parameters (numerical configuration) for the game? e.g. number of cards a player has to draw in their turn, number of bad things that happen to the player etc.)
+ - What are the parameters (numerical configuration) for the game? e.g. number of cards a player has to draw in their turn, number of bad things that happen to the player etc.). These manage the balance and sometimes behaviour of the game and adjusting numerical values in this class (and sometimes other variable types) should still allow the game to be playable (although in a different version).
  - Create a class that contains a variable for each parameter, extending the `core.GameParameters.java` class (e.g. `"pandemic.PandemicParameters.java"`).
 2. **GameData** 
  - Does your game need data? What data does the game rely on? e.g. card effects, tile patterns, board nodes connections.
  - Set up one json file for each component type (component classes can read these automatically - check the examples in the `data/pandemic` folder); or implement your own file format and data reading class.
  - Add a class that will store all of the data read from these files (e.g. `"pandemic.PandemicData.java"`), implementing the `core.GameData.java` interface.
+ - Colt Express is an example of a game implementation using the GameParameters and a special ColtExpressTypes class in order to define the game data/parameters instead (`games.coltexpress.ColtExpressParameters.java`).
 3. **TurnOrder**
  - What is the order the players are going to execute their actions in?
  - The package `core.turnorder` contains several generic options with default functionality, which can be overriden in subclasses (or used as-is).
@@ -24,16 +25,17 @@ To get started, create a new package for the game with the same name (e.g. "pand
 ## Implement core classes
 
 6. **GameState** 
- - In your game state class, implement the `setComponents()` method. This initialises all of the components part of your game state. 
- - If using external data (e.g. json files), retrieve the components and add them to variables in the game state class, together with any new empty components required (e.g. discard decks).
- - At this point you can further group your components into Areas (see `core.Area.java`), which maps an ID to a list of components. This is useful in case players own several components (decks, cards etc.), for easier retrieval later on.
+ - In your game state class, implement the `addAllComponents()` method. This should add all (parents, and those nested as well) components in your game state to the `allComponents` map in the super class. The method is called after game setup, so you may assume all components are already created.
+ - Implement the `computeAvailableActions()` method. This should return a list with all actions available for the current player, in the context of the game state object.
+ - Implement the `getObservation()` method. This should return an observation of your game state, with copies of all components visible to the player (**don't forget to clear and re-add all copies of components in the `allComponents` map in the super class!**).
+ - You may override the `endGame()` method if your game requires any extra end of game computation (e.g. to update the status of players still in the game to winners).
 7. **Observation**
  - Define a reduced, player-specific, version of your game state. This includes only those components (or parts of the components) which the player with the given ID can see. For example, some decks may be face down and unobservable to the player.
  - All of the components in the observation should be copies of those in the game state (pay attention to any references that need reassigning).
 8. **ForwardModel** 
  - Create a new class (e.g. `"pandemic.PandemicForwardModel.java"`) that extends the `core.ForwardModel.java` class.
- - In the `setup(AbstractGameState firstState)` method, perform the initial game setup according to the game rules (e.g. give each player their starting hand, place tokens on the board etc.).
- - In the `next(AbstractGameState currentState, IAction action)` method, apply the given action to the game state and execute any other required game rules (e.g. define who goes next).
+ - In the `setup(AbstractGameState firstState)` method, perform the initial game setup according to the game rules, initialising all components in the given game state (e.g. give each player their starting hand, place tokens on the board etc.).
+ - In the `next(AbstractGameState currentState, AbstractAction action)` method, apply the given action to the game state and execute any other required game rules (e.g. define who goes next).
 9. **GUI** 
  - Create a class (e.g. `"pandemic.PandemicGUI.java"`) extending the `core.GUI.java` class and put together JPanels to display all of your components (have a look at the `pandemic.gui` package for an example).
  - Make use of generic functionality already provided in the super GUI class to add the game state information panel already defined, or the buttons that allow humans to immediately interact with the game (a HumanPlayer should be included when running for interactive functionality to work).
@@ -43,7 +45,7 @@ To get started, create a new package for the game with the same name (e.g. "pand
 
 ## Implement game-specific actions and/or rules
 
-- Actions extend the `core.actions.IAction.java` interface. 
+- Actions extend the `core.actions.AbstractAction.java` interface. 
 
 ## Run!
 
