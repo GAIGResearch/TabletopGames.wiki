@@ -53,4 +53,4 @@ To get started, create a new package for the game with the same name in the `gam
 
 ## Run!
 
-Run your Game.main class (or check out [more ways of running the framework](https://github.com/martinballa/TabletopGames/wiki/Running-the-Framework)!
+Run your Game.main class (or check out [more ways of running the framework](https://github.com/martinballa/TabletopGames/wiki/Running-the-Framework))!
