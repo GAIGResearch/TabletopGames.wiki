@@ -33,7 +33,7 @@ To get started, create a new package for the game with the same name in the `gam
  - Create a new class (e.g. `"pandemic.PandemicForwardModel.java"`) that extends the `core.ForwardModel.java` class.
  - In the `_setup(AbstractGameState firstState)` method, perform the initial game setup according to the game rules, initialising all components in the given game state (e.g. give each player their starting hand, place tokens on the board etc.).
  - In the `_next(AbstractGameState currentState, AbstractAction action)` method, apply the given action to the game state and execute any other required game rules (e.g. define who goes next).
- - Implement the `_computeAvailableActions()` method. This should return a list with all actions available for the current player, in the context of the game state object.
+ - Implement the `_computeAvailableActions(AbstractGameState gameState)` method. This should return a list with all actions available for the current player, in the context of the game state object.
  - In the `_copy()` method, return a new instance of the Forward Model object with any variables copied.
  - You may override the `endGame()` method if your game requires any extra end of game computation (e.g. to update the status of players still in the game to winners).
 9. **GUI** 
