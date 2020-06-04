@@ -25,23 +25,30 @@ To get started, create a new package for the game with the same name in the `gam
 ## Implement core classes
 
 6. **GameState** 
- - In your game state class, implement the `addAllComponents()` method. This should add all (parents, and those nested as well) components in your game state to the `allComponents` map in the super class. The method is called after game setup, so you may assume all components are already created.
- - Implement the `computeAvailableActions()` method. This should return a list with all actions available for the current player, in the context of the game state object.
- - Implement the `getObservation()` method. This should return an observation of your game state, with copies of all components visible to the player (**don't forget to clear and re-add all copies of components in the `allComponents` map in the super class!**).
- - You may override the `endGame()` method if your game requires any extra end of game computation (e.g. to update the status of players still in the game to winners).
-7. **Observation**
- - Define a reduced, player-specific, version of your game state. This includes only those components (or parts of the components) which the player with the given ID can see. For example, some decks may be face down and unobservable to the player.
- - All of the components in the observation should be copies of those in the game state (pay attention to any references that need reassigning).
+ - In your game state class, implement the `_getAllComponents()` method. This should return a list of all (parents, and those nested as well) components in your game state. The method is called after game setup, so you may assume all components are already created. Decks and Areas have all of their nested components automatically added.
+ - In the `_copy(int playerId)` method, define a reduced, player-specific, copy of your game state. This includes only those components (or parts of the components) which the player with the given ID can see. For example, some decks may be face down and unobservable to the player. All of the components in the observation should be copies of those in the game state (pay attention to any references that need reassigning).
+ - In the `_reset()` method, reset any variables that would have been changed (and not directly reset in the ForwardModel._setup() method) to their initial state.
+ - In the `_getScore(int playerId)` method, implement a heuristic function that returns a numerical value for the current game state, given a specific player - the bigger this value, the better the state.
 8. **ForwardModel** 
  - Create a new class (e.g. `"pandemic.PandemicForwardModel.java"`) that extends the `core.ForwardModel.java` class.
- - In the `setup(AbstractGameState firstState)` method, perform the initial game setup according to the game rules, initialising all components in the given game state (e.g. give each player their starting hand, place tokens on the board etc.).
- - In the `next(AbstractGameState currentState, AbstractAction action)` method, apply the given action to the game state and execute any other required game rules (e.g. define who goes next).
+ - In the `_setup(AbstractGameState firstState)` method, perform the initial game setup according to the game rules, initialising all components in the given game state (e.g. give each player their starting hand, place tokens on the board etc.).
+ - In the `_next(AbstractGameState currentState, AbstractAction action)` method, apply the given action to the game state and execute any other required game rules (e.g. define who goes next).
+ - Implement the `_computeAvailableActions()` method. This should return a list with all actions available for the current player, in the context of the game state object.
+ - In the `_copy()` method, return a new instance of the Forward Model object with any variables copied.
+ - You may override the `endGame()` method if your game requires any extra end of game computation (e.g. to update the status of players still in the game to winners).
 9. **GUI** 
  - Create a class (e.g. `"pandemic.PandemicGUI.java"`) extending the `core.GUI.java` class and put together JPanels to display all of your components (have a look at the `pandemic.gui` package for an example).
  - Make use of generic functionality already provided in the super GUI class to add the game state information panel already defined, or the buttons that allow humans to immediately interact with the game (a HumanPlayer should be included when running for interactive functionality to work).
 10. **Game**
- - Initialise all elements (GUI, game state, forward model etc.)
- - Call super class main game loop
+ - You can have a class extending `Game.java` with a main method that runs your specific instance of the game.
+ - Initialise all elements (GUI, parameters, game state, forward model etc.)
+ - Call super class main game loop (`Game.run(GUI gui)` - can be called with a null value for the GUI, in which case no visuals would be displayed).
+11. **GameType**
+ - Register your game in the framework's collection!
+ - In the class `GameType.java`, add a new enum value for your game, definining minimum and maximum number of players, a list of categories the game belongs to, and a list of mechanics the game uses (feel free to add new ones if needed!)
+ - In the method `GameType.stringToGameType`, add a new case for your game so that the string name can be converted to the correct game type.
+ - In the method `GameType.createGameInstance(int nPlayers, long seed)`, add a new case for your game, creating the appropriate instances of the game state and forward model needed to run, given the number of players taking part in the game and the random seed.
+ - In the method `GameType.createGUI(AbstractGameState gameState, ActionController ac)`, add a new case for your game (if GUI is implemented), creating the appropriate instance of GUI given an initial game state and the action controller managing user interactions with the GUI.
 
 ## Implement game-specific actions and/or rules
 
@@ -61,4 +68,4 @@ Rules extend the `core.engine.RuleNode.java` abstract class (or any of the gener
 
 ## Run!
 
-Run your Game.main class (or check out [more ways of running the framework](https://github.com/martinballa/TabletopGames/wiki/Running-the-Framework))!
+Run your *Game.main method (or check out [more ways of running the framework](https://github.com/martinballa/TabletopGames/wiki/Running-the-Framework))!
