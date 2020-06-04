@@ -19,7 +19,6 @@ To get started, create a new package for the game with the same name in the `gam
  - What are the phases of your game (that have different rules and/or actions available for the players)? e.g. main, player reactions, drawing cards etc.
  - Create a game state class (e.g. `"pandemic.PandemicGameState.java"`) extending the `core.AbstractGameState.java` class.
  - Add an inner-class enum in your game state class containing all of your game-specific phases (you can make use of the public ones in core.gamephase.DefaultGamePhase.java). 
- - If your game doesn't start in the "Main" phase, initialise the `gamePhase` variable (from the super class) in your game state constructor accordingly.
 
 
 ## Implement core classes
@@ -31,9 +30,9 @@ To get started, create a new package for the game with the same name in the `gam
  - In the `_getScore(int playerId)` method, implement a heuristic function that returns a numerical value for the current game state, given a specific player - the bigger this value, the better the state.
 8. **ForwardModel** 
  - Create a new class (e.g. `"pandemic.PandemicForwardModel.java"`) that extends the `core.ForwardModel.java` class.
- - In the `_setup(AbstractGameState firstState)` method, perform the initial game setup according to the game rules, initialising all components in the given game state (e.g. give each player their starting hand, place tokens on the board etc.).
+ - In the `_setup(AbstractGameState firstState)` method, perform the initial game setup according to the game rules, initialising all components in the given game state (e.g. give each player their starting hand, place tokens on the board etc.). If your game doesn't start in the "Main" phase, initialise the `gamePhase` variable in your game state constructor accordingly.
  - In the `_next(AbstractGameState currentState, AbstractAction action)` method, apply the given action to the game state and execute any other required game rules (e.g. define who goes next).
- - Implement the `_computeAvailableActions(AbstractGameState gameState)` method. This should return a list with all actions available for the current player, in the context of the game state object.
+ - In the `_computeAvailableActions(AbstractGameState gameState)` method, return a list with all actions available for the current player, in the context of the game state object.
  - In the `_copy()` method, return a new instance of the Forward Model object with any variables copied.
  - You may override the `endGame()` method if your game requires any extra end of game computation (e.g. to update the status of players still in the game to winners).
 9. **GUI** 
@@ -46,7 +45,7 @@ To get started, create a new package for the game with the same name in the `gam
 11. **GameType**
  - Register your game in the framework's collection!
  - In the class `GameType.java`, add a new enum value for your game, definining minimum and maximum number of players, a list of categories the game belongs to, and a list of mechanics the game uses (feel free to add new ones if needed!)
- - In the method `GameType.stringToGameType`, add a new case for your game so that the string name can be converted to the correct game type.
+ - In the method `GameType.stringToGameType(String game)`, add a new case for your game so that the string name can be converted to the correct game type.
  - In the method `GameType.createGameInstance(int nPlayers, long seed)`, add a new case for your game, creating the appropriate instances of the game state and forward model needed to run, given the number of players taking part in the game and the random seed.
  - In the method `GameType.createGUI(AbstractGameState gameState, ActionController ac)`, add a new case for your game (if GUI is implemented), creating the appropriate instance of GUI given an initial game state and the action controller managing user interactions with the GUI.
 
