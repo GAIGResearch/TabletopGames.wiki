@@ -1,0 +1,1 @@
+How does creating a new game actually work in practice? (TO DO)
