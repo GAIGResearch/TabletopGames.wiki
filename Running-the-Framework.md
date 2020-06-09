@@ -31,11 +31,11 @@ private static Game runOne(GameType gameToPlay, List<AbstractPlayer> players, lo
                                boolean randomizeParameters);
 ```
 
-* gameToPlay: the type of the game to play
-* players: previously `defined` players array
-* seed: previously defined `seed` variable
-* ac: previously defined `ac` variable
-* randomizeParameters: true if game parameters should be randomized (if implemented for the game), false otherwise.
+* **gameToPlay**: the type of the game to play
+* **players**: previously `defined` players array
+* **seed**: previously defined `seed` variable
+* **ac**: previously defined `ac` variable
+* **randomizeParameters**: true if game parameters should be randomized (if implemented for the game), false otherwise.
 
 Adjust settings for the following variables in class `core.CoreConstants.java` if needed:
 
