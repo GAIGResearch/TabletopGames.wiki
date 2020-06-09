@@ -1,3 +1,5 @@
+This page describes what to implement in all of the classes required for a new game. If you prefer to read about a more dynamic approach to implementing a game (adding functionality incrementally in various classes), check out [this page](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-dynamic-workflow) instead.
+
 To get started, create a new package for the game with the same name in the `games` package (e.g. `"games.pandemic"`). Then follow these steps:
 
 ## Define basic game information and data
