@@ -5,7 +5,7 @@ To get started, create a new package for the game with the same name in the `gam
 1. **GameParameters** 
  - What are the parameters (numerical configuration) for the game? e.g. number of cards a player has to draw in their turn, number of bad things that happen to the player etc.). These manage the balance and sometimes behaviour of the game and adjusting numerical values in this class (and sometimes other variable types) should still allow the game to be playable (although in a different version).
  - Create a class that contains a variable for each parameter, extending the `core.GameParameters.java` class (e.g. `"pandemic.PandemicParameters.java"`).
- - Game parameters classes may extend the `core.interfaces.TunableParameters.java` interface - implementing all of the required methods, according to the code documentation, would allow game parameters to be randomized or tuned.
+ - **Note:** Game parameters classes may extend the `core.interfaces.TunableParameters.java` interface - implementing all of the required methods, according to the code documentation, would allow game parameters to be randomized or tuned.
 
 2. **GameData** (optional)
  - Does your game need data? What data does the game rely on? e.g. card effects, tile patterns, board nodes connections.
@@ -32,8 +32,8 @@ To get started, create a new package for the game with the same name in the `gam
  - In the `_copy(int playerId)` method, define a reduced, player-specific, copy of your game state. This includes only those components (or parts of the components) which the player with the given ID can see. For example, some decks may be face down and unobservable to the player. All of the components in the observation should be copies of those in the game state (pay attention to any references that need reassigning).
  - In the `_reset()` method, reset any variables that would have been changed (and not directly reset in the ForwardModel._setup() method) to their initial state.
  - In the `_getScore(int playerId)` method, implement a heuristic function that returns a numerical value for the current game state, given a specific player - the bigger this value, the better the state.
- - Game state classes can implement the `core.interfaces.IFeatureRepresentation.java` interface - implementing all of the methods required according to the code documentation allows AI players to extract further generic information about the game state, in terms of abstract features.
- - Game state classes can implement the `core.interfaces.IVectorObservation.java` interface - implementing all of the methods required according to the code documentation allows AI players to receive a vector observation from the game state (enabling methods that require such linear representations).
+ - **Note:** Game state classes can implement the `core.interfaces.IFeatureRepresentation.java` interface - implementing all of the methods required according to the code documentation allows AI players to extract further generic information about the game state, in terms of abstract features.
+ - **Note:** Game state classes can implement the `core.interfaces.IVectorObservation.java` interface - implementing all of the methods required according to the code documentation allows AI players to receive a vector observation from the game state (enabling methods that require such linear representations).
 
 8. **ForwardModel** 
  - Create a new class (e.g. `"pandemic.PandemicForwardModel.java"`) that extends the `core.ForwardModel.java` class.
@@ -46,10 +46,10 @@ To get started, create a new package for the game with the same name in the `gam
  - In the `_computeAvailableActions(AbstractGameState gameState)` method, return a list with all actions available for the current player, in the context of the game state object.
  - In the `_copy()` method, return a new instance of the Forward Model object with any variables copied.
  - You may override the `endGame()` method if your game requires any extra end of game computation (e.g. to update the status of players still in the game to winners).
- - Forward model classes can instead extend from the `core.rules.AbstractRuleBasedForwardModel.java` abstract class instead, if they wish to use the rule-based system instead; this class provides basic functionality and documentation for using rules and an already implemented `_next()` function.
+ - **Note:** Forward model classes can instead extend from the `core.rules.AbstractRuleBasedForwardModel.java` abstract class instead, if they wish to use the rule-based system instead; this class provides basic functionality and documentation for using rules and an already implemented `_next()` function.
 
 9. **GUI** (optional)
- - For easily getting your game up and running, simply create an instance of the `gui.PrototypeGUI.java` class to use directly with your game. This gives functionality for observing game state information, components in the game state and interaction with the game (if a `HumanGUIPlayer` is added) through a list of all available actions.
+ - **Note:** For easily getting your game up and running, simply create an instance of the `gui.PrototypeGUI.java` class to use directly with your game. This gives functionality for observing game state information, components in the game state and interaction with the game (if a `HumanGUIPlayer` is added) through a list of all available actions.
  - For further customization, create a class (e.g. `"pandemic.PandemicGUI.java"`) extending the `core.AbstractGUI.java` class and put together JPanels to display all of your components (have a look at the `pandemic.gui` package for an example).
  - Make use of generic functionality already provided in the super GUI class to add the game state information panel already defined, or the buttons that allow humans to immediately interact with the game (a HumanPlayer should be included when running for interactive functionality to work).
 
@@ -63,7 +63,7 @@ To get started, create a new package for the game with the same name in the `gam
  - In the class `GameType.java`, add a new enum value for your game, definining minimum and maximum number of players, a list of categories the game belongs to, and a list of mechanics the game uses (feel free to add new ones if needed!)
  - In the method `GameType.stringToGameType(String game)`, add a new case for your game so that the string name can be converted to the correct game type.
  - In the method `GameType.createGameInstance(int nPlayers, long seed)`, add a new case for your game, creating the appropriate instances of the game state and forward model needed to run, given the number of players taking part in the game and the random seed.
- - In the method `GameType.createGUI(AbstractGameState gameState, ActionController ac)`, add a new case for your game (if GUI is implemented), creating the appropriate instance of GUI given an initial game state and the action controller managing user interactions with the GUI.
+ - (optional) In the method `GameType.createGUI(AbstractGameState gameState, ActionController ac)`, add a new case for your game (if GUI is implemented), creating the appropriate instance of GUI given an initial game state and the action controller managing user interactions with the GUI.
 
 ## Implement game-specific actions and/or rules
 
