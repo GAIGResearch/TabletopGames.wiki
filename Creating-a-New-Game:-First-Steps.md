@@ -2,7 +2,7 @@ To get started, create a new package for the game with the same name in the `gam
 
 ## Define basic game information and data
 
-[How-to](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-core-classes)
+[How-to](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-basic-game-information-and-data)
 
 ## Implement core classes
 
