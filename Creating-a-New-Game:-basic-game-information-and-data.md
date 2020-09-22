@@ -4,15 +4,15 @@ What are the parameters (numerical configuration) for the game? e.g. number of c
 
 Create a class that contains a variable for each parameter, extending the `core.GameParameters.java` class (e.g. `"pandemic.PandemicParameters.java"`).
 
- - **Note:** Game parameters classes may extend the `core.interfaces.TunableParameters.java` interface - implementing all of the required methods, according to the code documentation, would allow game parameters to be randomized or tuned.
+ - **Note:** Game parameters classes may extend the `core.interfaces.ITunableParameters.java` interface - implementing all of the required methods, according to the code documentation, would allow game parameters to be randomized or tuned.
+
+Colt Express is an example of a game implementation using the GameParameters and a special ColtExpressTypes class in order to define the game data/parameters instead (`games.coltexpress.ColtExpressParameters.java`).
 
 # **GameData** (optional)
 
 Does your game need data? What data does the game rely on? e.g. card effects, tile patterns, board nodes connections.
  - Set up one json file for each component type (component classes can read these automatically - check the examples in the `data/pandemic` folder); or implement your own file format and data reading class.
  - Add a class that will store all of the data read from these files (e.g. `"pandemic.PandemicData.java"`), implementing the `core.GameData.java` interface.
-
-Colt Express is an example of a game implementation using the GameParameters and a special ColtExpressTypes class in order to define the game data/parameters instead (`games.coltexpress.ColtExpressParameters.java`).
 
 # **TurnOrder**
 
