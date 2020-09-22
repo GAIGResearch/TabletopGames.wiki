@@ -12,7 +12,7 @@ Colt Express is an example of a game implementation using the GameParameters and
 
 Does your game need data? What data does the game rely on? e.g. card effects, tile patterns, board nodes connections.
  - Set up one json file for each component type (component classes can read these automatically - check the examples in the `data/pandemic` folder); or implement your own file format and data reading class.
- - Add a class that will store all of the data read from these files (e.g. `"pandemic.PandemicData.java"`), implementing the `core.GameData.java` interface.
+ - Add a class that will store all of the data read from these files (e.g. `"pandemic.PandemicData.java"`), extending the `core.AbstractGameData.java` abstract class.
 
 # **TurnOrder**
 
