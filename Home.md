@@ -1,1 +1,2 @@
-Welcome to the TabletopGames wiki! :) 
+Welcome to the TabletopGames wiki! :))
+
