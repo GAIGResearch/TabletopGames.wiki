@@ -91,7 +91,8 @@ Other important options allow you to specify the number of players, the precise 
 ### JSON Search Space
 As reviewed in the [TunableParameter](#tunableparameters) section, a default set of values is defined when a parameter is coded. However there are many situations when it is desirable to change this set without needing to change the code; for example if you want to fix several parameters, and then tune one or two on a much finer-grain.
 
-For these situations a JSON file can be used to define the search space used by `ParameterSearch`.
+For these situations a JSON file can be used to define the search space used by `ParameterSearch` (as the first argument). A detailed example is shown below.
+
 ```json
 {
 	"class":"players.mcts.MCTSParams",
@@ -112,3 +113,11 @@ For these situations a JSON file can be used to define the search space used by 
 	"exploreEpsilon" : [0.01, 0.03, 0.1, 0.3]
 }
 ```
+The most important entry is the `class` attribute, that defines a class implementing `ITunableParameters`. The rest of the entries override the default tuning settings for that class.
+
+Each further entry in the main object is for one tunable parameter. It must have the same name as the parameter (and any unknown names will be reported by ParameterSearch to try and spot unwitting typing errors).
+The value is then either a single value - which is then fixed for the optimisation run - or an array of all the values to be considered. 
+The example above includes all types of parameter for clarity. In particular note that where a parameter is an `enum`, then the different values are entered as Strings. These are converted to the `enum` of the same exact name (using `Enum.valueOf()`),
+
+
+
