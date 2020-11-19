@@ -47,17 +47,31 @@ This determines how the final action is selected after MCTS is complete.
 
 ### treePolicy
 This determines how MCTS makes decions as it descends the tree. There are four supported options:
-#### UCB
-The default Upper Confidence Bound for Trees algorithm. 
 
-![formula](https://render.githubusercontent.com/render/math?math=V(a)=\bar{X}_a%2BK\sqrt{\frac{\log(N)}{n_a}})
+1. **UCB**
+The default Upper Confidence Bound for Trees algorithm.: 
+
+    ![formula](https://render.githubusercontent.com/render/math?math=V(a)=\bar{X}_a%2BK\sqrt{\frac{\log(N)}{n_a}})
 
 Where [K](#k) is the exploration constant, N is the total number of iterations through the node, and n<sub>a</sub> is the number of times action *a* has been picked from this node. X(*a*) is the mean value of taking the action *a* from the node.
 
-#### AlphaGo
-Uses a slight tweak on the UCB formula as used by AlphaGo:
+2. **AlphaGo**
+Uses a slight tweak on the UCB formula as used by AlphaGo: 
 
-![formula](https://render.githubusercontent.com/render/math?math=V(a)=\bar{X}_a%2BK\sqrt{\frac{N}{1%2Bn_a}})
+    ![formula](https://render.githubusercontent.com/render/math?math=V(a)=\bar{X}_a%2BK\sqrt{\frac{N}{1%2Bn_a}})
+
+3. **EXP3**
+Uses the EXP3 bandit algorithm. This constructs a SoftMax distribution over all possible actions using:
+
+    ![formula](https://render.githubusercontent.com/render/math?math=V(a)=\frac{e^{-\bar{X}_a}}{Z})
+
+Where Z is the required normalisation constant.
+
+4. **RegretMatching**
+Uses Regret Matching as the bandit algorithm. For details on this (plus the EXP3 algorithm) see:
+
+>Lisy, Viliam. 2014. ‘Alternative Selection Functions for Information Set Monte Carlo Tree Search’. Acta Polytechnica 54 (5): 333–340. [https://dspace.cvut.cz/handle/10467/67160](https://dspace.cvut.cz/handle/10467/67160)
+
 
 
 ### opponentTreePolicy
