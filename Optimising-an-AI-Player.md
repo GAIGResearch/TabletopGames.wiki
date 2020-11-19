@@ -71,15 +71,21 @@ And that's it. These four new parameters are all now set up to be accessible for
 ### ParameterSearch
 The `ParameterSearch` class provides the main access point for optimising an agent. It is designed to be usable via the command line, and requires a minimum of three arguments:
 1. Either the class name of the parameters to be optimised, or a JSON file defining the search space (see [JSON section](#jsonsearchspace)). For example:
-    * players.mcts.MCTSParams
-    * config\NTBEA\MCTSSearchSpace.json
+    * `players.mcts.MCTSParams`
+    * `config\NTBEA\MCTSSearchSpace.json`
 2. Number of NTBEA iterations to run.
 3. The game to optimise for. This is a String that matches a `GameType `enumeration. For example 'LoveLetter', or 'Uno'.
 
 There are then a multitude of other options available - full details can be found in the code, or by executing:
-`java -jar ParameterSearch.jar --help`
 
+> `java -jar ParameterSearch.jar --help`
 
+When run this will log the best set of parameters found for the agent to maximise the score on the specified game (this currently just uses the standard game score, hopefully in the future the ability to optimise for different objective functions will be added). 
 
+Ths most important options we would always recommend you use are:
+# evalGames=n, where n is the number of games to run the final 'best' setting on. This will then provide an estimate of the true win rate / score of the chosen setting.
+# repeat=r, where r is the number of independent NTBEA runs to execute. Any one NTBEA run can give a poor recommendation, and given a budget of X total iterations is is empirically better to run 10 runs, each using X/10 iterations. (See [this paper](https://arxiv.org/abs/2003.10378) for detailed experiments on test domains that show this.)
+
+Other important options allow you to specify the number of players, the precise opponents to play against, and verbose logging to get a feel for the fitness landscape.
 
 ### JSON Search Space
