@@ -30,6 +30,13 @@ The rollout phase is the same for both forms, with the forward model applied for
 [Transposition Table forms of MCTS are not supported...yet.]
 
 ### redeterminise
+If `true' then a simple form of Information Set MCTS is used. At the start of each iteration the root state is 'redeterminised' before the tree phase starts. Redeterminisation shuffles all the unknown information in the state to be a valid full state - or, if you prefer, it samples a full state that is in the current Information Set (i.e. consistent with everything that we can see). 
+This is implemented using the `AbstractGameState.copy(playerId)` method, which should shuffle any decks we can't see.
+See the reference below for more details.
+
+> Whitehouse, Daniel, Edward J. Powley, and Peter I. Cowling. 2011. ‘Determinization and Information Set Monte Carlo Tree Search for the Card Game Dou Di Zhu’. In 2011 IEEE Conference on Computational Intelligence and Games (CIG’11), 87–94. Seoul, Korea (South): IEEE. [https://doi.org/10.1109/CIG.2011.6031993](https://doi.org/10.1109/CIG.2011.6031993).
+
+If `false` then the same root state is used for all iterations. Note that this will not be the fully correct game state (unless the game is a perfect information one), and will have been redeterminised once by the `copy(playerId)` method. However the same consistent full state will be used for all iterations.
 
 ### selectionPolicy
 
