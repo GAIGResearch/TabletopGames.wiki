@@ -1,7 +1,7 @@
 The framework has automatic optimisation facilities built in (and there are plans to add more at some point in the future). To use these facilities there are two core components to understand, and one optional component:
 * [TunableParameters](#tunableparameters)
 * [ParameterSearch](#parametersearch)
-* [A JSON search space definition](#jsonsearchspace) [the optional part]
+* [A JSON search space definition](#json-search-space) [the optional part]
 
 The optimisation algorithm used is NTBEA (N-Tuple Bandit Evolutionary Optimisation), and full details of this can be found in the following paper:
 
