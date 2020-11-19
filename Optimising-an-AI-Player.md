@@ -1,7 +1,12 @@
-The framework has some automatic optimisation facilities built in (and there are plans to add more at some point in the future). To use these facilities there are two core components to understand, and one optional component:
+The framework has automatic optimisation facilities built in (and there are plans to add more at some point in the future). To use these facilities there are two core components to understand, and one optional component:
 * [TunableParameters](#tunableparameters)
 * [ParameterSearch](#parametersearch)
 * [A JSON search space definition](#jsonsearchspace) [the optional part]
+
+The optimisation algorithm used is NTBEA (N-Tuple Bandit Evolutionary Optimisation), and full details of this can be found in the following paper:
+
+> Lucas, Simon M., Jialin Liu, and Diego Perez-Liebana. 2018. ‘The N-Tuple Bandit Evolutionary Algorithm for Game Agent Optimisation’. ArXiv:1802.05991 [Cs], February. [http://arxiv.org/abs/1802.05991](http://arxiv.org/abs/1802.05991).
+
 
 ### TunableParameters
 A set of parameters to be optimised must implement the ```ITunableParameters``` interface. To make this as easy as possible, the following implementation hierarchy is useful:
@@ -44,7 +49,8 @@ In the example below `treePolicy` is set to a single value (it is still tunable,
     }
 ```
 
-**Step three** is to implement a `_reset()` method on the parameters class to update the main class instance properties with a tuned set:
+**Step three** is to implement a `_reset()` method on the parameters class to update the main class instance properties with a tuned set.
+This method is called by the tuner to initialise a new set of parameters (see `ParameterSearch` in the next section).
 
 ```java
     @Override
@@ -58,7 +64,7 @@ In the example below `treePolicy` is set to a single value (it is still tunable,
     }
 ```
 
-And that's it. These four new parameters are all now set up to be accessible for auto-tuning.
+And that's it. These four new parameters are all now set up to be accessible for auto-tuning using ParameterSearch...
 
 ### ParameterSearch
 
