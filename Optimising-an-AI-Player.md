@@ -1,7 +1,7 @@
 The framework has some automatic optimisation facilities built in (and there are plans to add more at some point in the future). To use these facilities there are two core components to understand, and one optional component:
 * [TunableParameters](#tunableparameters)
-* ParameterSearch
-* A JSON search space definition [the optional part]
+* [ParameterSearch](#parametersearch)
+* [A JSON search space definition](#jsonsearchspace) [the optional part]
 
 ### TunableParameters
 A set of parameters to be optimised must implement the ```ITunableParameters``` interface. To make this as easy as possible, the following implementation hierarchy is useful:
@@ -59,3 +59,7 @@ In the example below `treePolicy` is set to a single value (it is still tunable,
 ```
 
 And that's it. These four new parameters are all now set up to be accessible for auto-tuning.
+
+### ParameterSearch
+
+### JSON Search Space
