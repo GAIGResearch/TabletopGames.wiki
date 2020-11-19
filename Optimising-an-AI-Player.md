@@ -5,7 +5,7 @@ The framework has automatic optimisation facilities built in (and there are plan
 
 The optimisation algorithm used is NTBEA (N-Tuple Bandit Evolutionary Optimisation), and full details of this can be found in the following paper:
 
-> Lucas, Simon M., Jialin Liu, and Diego Perez-Liebana. 2018. ‘The N-Tuple Bandit Evolutionary Algorithm for Game Agent Optimisation’. ArXiv:1802.05991 [Cs], February. [http://arxiv.org/abs/1802.05991](http://arxiv.org/abs/1802.05991).
+> Lucas, Simon M., Jialin Liu, and Diego Perez-Liebana. 2018. ‘The N-Tuple Bandit Evolutionary Algorithm for Game Agent Optimisation’. In IEEE Congress on Evolutionary Computation (CEC). Rio de Janeiro. [https://doi.org/10.1109/CEC.2018.8477869](https://doi.org/10.1109/CEC.2018.8477869).
 
 
 ### TunableParameters
