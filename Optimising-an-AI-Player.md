@@ -83,8 +83,8 @@ There are then a multitude of other options available - full details can be foun
 When run this will log the best set of parameters found for the agent to maximise the score on the specified game (this currently just uses the standard game score, hopefully in the future the ability to optimise for different objective functions will be added). 
 
 Ths most important options we would always recommend you use are:
-# evalGames=n, where n is the number of games to run the final 'best' setting on. This will then provide an estimate of the true win rate / score of the chosen setting.
-# repeat=r, where r is the number of independent NTBEA runs to execute. Any one NTBEA run can give a poor recommendation, and given a budget of X total iterations is is empirically better to run 10 runs, each using X/10 iterations. (See [this paper](https://arxiv.org/abs/2003.10378) for detailed experiments on test domains that show this.)
+* `evalGames=n`, where n is the number of games to run the final 'best' setting on. This will then provide an estimate of the true win rate / score of the chosen setting.
+* `repeat=r`, where r is the number of independent NTBEA runs to execute. Any one NTBEA run can give a poor recommendation, and given a budget of X total iterations is is empirically better to run 10 runs, each using X/10 iterations. (See [this paper](https://arxiv.org/abs/2003.10378) for detailed experiments on test domains that show this.)
 
 Other important options allow you to specify the number of players, the precise opponents to play against, and verbose logging to get a feel for the fitness landscape.
 
