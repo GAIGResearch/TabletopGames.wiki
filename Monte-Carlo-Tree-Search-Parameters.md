@@ -30,7 +30,7 @@ The rollout phase is the same for both forms, with the forward model applied for
 [Transposition Table forms of MCTS are not supported...yet.]
 
 ### redeterminise
-If `true' then a simple form of Information Set MCTS is used. At the start of each iteration the root state is 'redeterminised' before the tree phase starts. Redeterminisation shuffles all the unknown information in the state to be a valid full state - or, if you prefer, it samples a full state that is in the current Information Set (i.e. consistent with everything that we can see). 
+If `true` then a simple form of Information Set MCTS is used. At the start of each iteration the root state is 'redeterminised' before the tree phase starts. Redeterminisation shuffles all the unknown information in the state to be a valid full state - or, if you prefer, it samples a full state that is in the current Information Set (i.e. consistent with everything that we can see). 
 This is implemented using the `AbstractGameState.copy(playerId)` method, which should shuffle any decks we can't see.
 See the reference below for more details.
 
