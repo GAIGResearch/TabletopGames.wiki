@@ -64,8 +64,18 @@ This method is called by the tuner to initialise a new set of parameters (see `P
     }
 ```
 
-And that's it. These four new parameters are all now set up to be accessible for auto-tuning using ParameterSearch...
+And that's it. These four new parameters are all now set up to be accessible for auto-tuning using ParameterSearch.
+
+(The is a **step four** if you are creating a completely new type of agent with a new class that inherits from PlayerParameters - this is to implement the `instantiate()` method of `ITunableParameters`, which returns a fully formed `AbstractPlayer` with the current parameter settings. Have a look at any of the existing concrete sub-classes mentioned at the start for guidelines here.)
 
 ### ParameterSearch
+The `ParameterSearch` class provides the main access point for optimising an agent. It is designed to be usable via the command line, and requires a minimum of three arguments:
+1. Either the class name of the thing to be 
+2.
+3.
+
+the full set of options are:
+
+
 
 ### JSON Search Space
