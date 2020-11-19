@@ -10,3 +10,4 @@
 - AI
   - [Implemented AI Players](https://github.com/martinballa/TabletopGames/wiki/Implemented-Players)
   - [Creating an AI Player](https://github.com/martinballa/TabletopGames/wiki/Creating-an-AI-Player)
+  - [Optimising an AI Player](https://github.com/martinballa/TabletopGames/wiki/Optimising-an-AI-Player)
