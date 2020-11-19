@@ -1,5 +1,5 @@
 The framework has some automatic optimisation facilities built in (and there are plans to add more at some point in the future). To use these facilities there are two core components to understand, and one optional component:
-* TunableParameters
+* [TunableParameters](#tunableparameters)
 * ParameterSearch
 * A JSON search space definition [the optional part]
 
