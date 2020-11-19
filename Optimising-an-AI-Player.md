@@ -44,7 +44,7 @@ In the example below `treePolicy` is set to a single value (it is still tunable,
     }
 ```
 
-Step three is to implement a `_reset()` method on the parameters class to update the main class instance properties with a tuned set:
+**Step three** is to implement a `_reset()` method on the parameters class to update the main class instance properties with a tuned set:
 
 ```java
     @Override
@@ -58,3 +58,4 @@ Step three is to implement a `_reset()` method on the parameters class to update
     }
 ```
 
+And that's it. These four new parameters are all now set up to be accessible for auto-tuning.
