@@ -36,12 +36,15 @@ To add a new OSLA player, just use the following line. There is another construc
 
     players.add(new OSLA());
 
-## (Closed loop) Monte Carlo Tree Search
+## Monte Carlo Tree Search
 
-For more info about the algorithm we refer the reader to [this paper](http://www.diego-perez.net/papers/MCTSSurvey.pdf)
+For more general info about the algorithm we refer the reader to [this paper](http://www.diego-perez.net/papers/MCTSSurvey.pdf)
 
 Usage:
     
     players.add(new MCTSPlayer(seed));
+
+    players.add(new MCTSPlayer(new MCTSParams()));
     
 The default constructor takes in the seed of type `long`. A second constructor is available, which takes in an argument of type `MCTSParams`. `MCTSParams` defines the parameters for the algorithm, including the random seed.
+The full set of parameterisations possible for Monte Carlo Tree Search is documented [here]().
