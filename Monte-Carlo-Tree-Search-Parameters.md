@@ -46,6 +46,19 @@ This determines how the final action is selected after MCTS is complete.
 `SIMPLE` will pick the action from the root node that has the highest expected score (ignoring any exploration term).
 
 ### treePolicy
+This determines how MCTS makes decions as it descends the tree. There are four supported options:
+#### UCB
+The default Upper Confidence Bound for Trees algorithm. 
+
+![formula](https://render.githubusercontent.com/render/math?math=V(a)=\bar{X}_a%2BK\sqrt{\frac{\log(N)}{n_a}})
+
+Where [K](#k) is the exploration constant, N is the total number of iterations through the node, and n<sub>a</sub> is the number of times action *a* has been picked from this node. X(*a*) is the mean value of taking the action *a* from the node.
+
+#### AlphaGo
+Uses a slight tweak on the UCB formula as used by AlphaGo:
+
+![formula](https://render.githubusercontent.com/render/math?math=V(a)=\bar{X}_a%2BK\sqrt{\frac{N}{1%2Bn_a}})
+
 
 ### opponentTreePolicy
 
