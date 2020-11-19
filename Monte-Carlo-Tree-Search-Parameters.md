@@ -72,8 +72,16 @@ Uses Regret Matching as the bandit algorithm. For details on this (plus the EXP3
 
 >Lisy, Viliam. 2014. ‘Alternative Selection Functions for Information Set Monte Carlo Tree Search’. Acta Polytechnica 54 (5): 333–340. [https://dspace.cvut.cz/handle/10467/67160](https://dspace.cvut.cz/handle/10467/67160)
 
-
-
 ### opponentTreePolicy
+This has two values
+1. **Paranoid**
+This assumes that all other players are acting to minimise our score (so with two players this is Minimax). At opponent nodes in the tree decisions are made using the negative game score.
+
+2. **SelfOnly**
+This ignores other players completely, and only constructs the MCTS tree using our actions. Hence on each node transition there are implied, but unrecorded, opponent actions taken using the specified opponent mode. (As of November 2020, the only supported opponent model is `RandomPlayer`.)
+
+This has the advantage of exploring much deeper forward in the game for a given budget, especially if the branching factor of opponent actions is high. The downside comes in not being able to accountfor opponent actions that could interfere with the detailed forward plan being constructed.
 
 ### exploreEpsilon
+This is only used for EXP3 and RegretMatching [Tree Policies](#treePolicy). 
+It is used to define an &epsilon;-greedy exploration policy. I.e. with probability of exploreEpsilon a random decision will be taken at each node instead of using the EXP3 or Regret Matching formulae.
