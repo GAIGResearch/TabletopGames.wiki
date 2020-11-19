@@ -13,5 +13,48 @@ A set of parameters to be optimised must implement the ```ITunableParameters``` 
             * `RMHCParameters` for Random Mutation Hill Climbing (`RMHCPlayer`)
         * `TicTacToeParameters` is an example of a Game Parameters class that supports `ITunableParameters`.
 
-For the detail of the interface methods have a look at the code; the emphasis of this page is to explain how to quickly add new tunable parameters to an AI agent, and to then tune it for a specific game or environment.
+For the detail of the interface methods have a look at the code; the emphasis of this page is to explain how to quickly add new tunable parameters to an AI agent, and to then tune it for a specific game or environment. 
+This is most easily shown by example. In the code below we add four new parameters (one `boolean`, one `int`, one `double`, one `enum`) to MCTSParams to show what needs to be added to make them tunable (and why). `String` parameters are also supported, although we'd usually recommend using an `enum` instead.
+
+**Step one** is to add these as instance properties to the parameters class as normal, and then use these properties in your AI code as needed. 
+```java
+public class MCTSParams extends PlayerParameters {
+
+  public double K = Math.sqrt(2);
+  public int maxTreeDepth = 10;
+  public boolean openLoop = false;
+  public MCTSEnums.TreePolicy treePolicy = UCB;
+```
+
+**Step two** is to mark these as tunable in the parameter class constructor. The `addTunableParameter()` method inherited from `TunableParameters `will do all the internal record-keeping.
+This takes three arguments:
+1. The name of the parameter (a `String`)
+2. The default value of the parameter (can be any of `int`, `enum`, `double`, `String`, `boolean`)
+3. [Optionally] A List of the standard settings that this value could be tuned to.
+
+In the example below `treePolicy` is set to a single value (it is still tunable, as will be explained later). The other three have between 2 and 6 possible values they can be tuned between (by default).
+```java
+    public MCTSParams(long seed) {
+        ...
+        addTunableParameter("K", Math.sqrt(2), Arrays.asList(0.0, 0.1, 1.0, Math.sqrt(2), 3.0, 10.0));
+        addTunableParameter("maxTreeDepth", 10, Arrays.asList(1, 3, 10, 30));
+        addTunableParameter("openLoop", false, Arrays.asList(false, true));
+        addTunableParameter("treePolicy", UCB);
+        ...
+    }
+```
+
+Step three is to implement a `_reset()` method on the parameters class to update the main class instance properties with a tuned set:
+
+```java
+    @Override
+    public void _reset() {
+        super._reset(); // This is important to ensure that PlayerParameters are also picked up (if being co-tuned)
+        K = (double) getParameterValue("K");
+        maxTreeDepth = (int) getParameterValue("maxTreeDepth");
+        openLoop = (boolean) getParameterValue("openLoop");
+        treePolicy = (MCTSEnums.TreePolicy) getParameterValue("treePolicy");
+        ...
+    }
+```
 
