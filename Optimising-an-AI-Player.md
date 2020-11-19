@@ -74,7 +74,7 @@ The `ParameterSearch` class provides the main access point for optimising an age
     * `players.mcts.MCTSParams`
     * `config\NTBEA\MCTSSearchSpace.json`
 2. Number of NTBEA iterations to run.
-3. The game to optimise for. This is a String that matches a `GameType `enumeration. For example 'LoveLetter', or 'Uno'.
+3. The game to optimise for. This is a String that matches a `GameType` enumeration. For example 'LoveLetter', or 'Uno'.
 
 There are then a multitude of other options available - full details can be found in the code, or by executing:
 
@@ -89,3 +89,26 @@ Ths most important options we would always recommend you use are:
 Other important options allow you to specify the number of players, the precise opponents to play against, and verbose logging to get a feel for the fitness landscape.
 
 ### JSON Search Space
+As reviewed in the [TunableParameter](#tunableparameters) section, a default set of values is defined when a parameter is coded. However there are many situations when it is desirable to change this set without needing to change the code; for example if you want to fix several parameters, and then tune one or two on a much finer-grain.
+
+For these situations a JSON file can be used to define the search space used by `ParameterSearch`.
+```json
+{
+	"class":"players.mcts.MCTSParams",
+	"K" : [0.01, 0.1, 1.0, 10.0, 100.0],
+	"rolloutLength" : [0, 5, 10, 20, 50, 100],
+	"maxTreeDepth" : [1, 3, 10, 30, 100],
+	"rolloutType" : "RANDOM",
+	"budgetType" : "BUDGET_TIME",
+	"openLoop" : [false, true],
+	"selectionPolicy" : ["ROBUST", "SIMPLE"],
+	"redeterminise" : [false, true],
+	"treePolicy" : ["UCB", "EXP3", "AlphaGo", "RegretMatching"],
+	"opponentTreePolicy" : ["SelfOnly", "Paranoid"],
+	"fmCallsBudget" : 4000,
+	"timeBudget" : 40,
+	"epsilon" : 1e-6,
+	"breakMS" : 0,
+	"exploreEpsilon" : [0.01, 0.03, 0.1, 0.3]
+}
+```
