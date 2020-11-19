@@ -39,6 +39,11 @@ See the reference below for more details.
 If `false` then the same root state is used for all iterations. Note that this will not be the fully correct game state (unless the game is a perfect information one), and will have been redeterminised once by the `copy(playerId)` method. However the same consistent full state will be used for all iterations.
 
 ### selectionPolicy
+This determines how the final action is selected after MCTS is complete.
+
+`ROBUST` will pick the action from the root node that has been visited most often.
+
+`SIMPLE` will pick the action from the root node that has the highest expected score (ignoring any exploration term).
 
 ### treePolicy
 
