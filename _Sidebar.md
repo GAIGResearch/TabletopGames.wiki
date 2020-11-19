@@ -9,5 +9,6 @@
      - [Dynamic Workflow](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-dynamic-workflow)
 - AI
   - [Implemented AI Players](https://github.com/martinballa/TabletopGames/wiki/Implemented-Players)
+     - [MCTS detail](https://github.com/GAIGResearch/TabletopGames/wiki/Monte-Carlo-Tree-Search-Parameters)
   - [Creating an AI Player](https://github.com/martinballa/TabletopGames/wiki/Creating-an-AI-Player)
   - [Optimising an AI Player](https://github.com/martinballa/TabletopGames/wiki/Optimising-an-AI-Player)
