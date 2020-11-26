@@ -82,6 +82,9 @@ This ignores other players completely, and only constructs the MCTS tree using o
 
 This has the advantage of exploring much deeper forward in the game for a given budget, especially if the branching factor of opponent actions is high. The downside comes in not being able to accountfor opponent actions that could interfere with the detailed forward plan being constructed.
 
+3. **Max^N**
+This maintains a vector of rewards/node values during back-propagation so that each node records the value of a decision to each player independently. Hence a decision at a node is made just using the value to the deciding player. This is a much less conservative, and potentially more realistic, approach than Paranoid. (Especially in non-zero sum games, or with 3+ players).
+
 ### exploreEpsilon
 This is only used for EXP3 and RegretMatching [Tree Policies](#treePolicy). 
 It is used to define an &epsilon;-greedy exploration policy. I.e. with probability of exploreEpsilon a random decision will be taken at each node instead of using the EXP3 or Regret Matching formulae.
