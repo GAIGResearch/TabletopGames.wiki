@@ -73,7 +73,7 @@ Uses Regret Matching as the bandit algorithm. For details on this (plus the EXP3
 >Lisy, Viliam. 2014. ‘Alternative Selection Functions for Information Set Monte Carlo Tree Search’. Acta Polytechnica 54 (5): 333–340. [https://dspace.cvut.cz/handle/10467/67160](https://dspace.cvut.cz/handle/10467/67160)
 
 ### opponentTreePolicy
-This has two values
+This has three possible values
 1. **Paranoid**
 This assumes that all other players are acting to minimise our score (so with two players this is Minimax). At opponent nodes in the tree decisions are made using the negative game score.
 
@@ -82,7 +82,7 @@ This ignores other players completely, and only constructs the MCTS tree using o
 This has the advantage of exploring much deeper forward in the game for a given budget, especially if the branching factor of opponent actions is high. 
 The downside comes in not being able to account for opponent actions that could interfere with the detailed forward plan being constructed.
 
-3. **Max^N**
+3. **MaxN**
 This maintains a vector of rewards/node values during back-propagation so that each node records the value of a decision to each player independently. Hence a decision at a node is made just using the value to the deciding player. This is a much less conservative, and potentially more realistic, approach than Paranoid. (Especially in non-zero sum games, or with 3+ players).
 
 ### exploreEpsilon
