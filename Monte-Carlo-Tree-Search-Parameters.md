@@ -8,7 +8,7 @@
 * The final action selection policy, [selectionPolicy](#selectionpolicy)
 * The tree policy to use, [treePolicy](#treepolicy)
 * The policy that other players should use in the tree [opponentTreePolicy](#opponenttreepolicy)
-* The exploration constant to use for EXP3 and RegretMatchin tree policies, [exploreEpsilon](#exploreepsilon)
+* The exploration constant to use for EXP3 and RegretMatching tree policies, [exploreEpsilon](#exploreepsilon)
 
 ### K
 The weighting to give the the exploration term in the UCB equation. This should be scaled to the game score - if the result of a game is 1 for a win, and 0 or -1 for a draw then a value of about 1.0 or sqrt(2) is the standard choice.
