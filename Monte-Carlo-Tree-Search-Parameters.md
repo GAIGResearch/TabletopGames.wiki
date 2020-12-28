@@ -88,3 +88,24 @@ This maintains a vector of rewards/node values during back-propagation so that e
 ### exploreEpsilon
 This is only used for EXP3 and RegretMatching [Tree Policies](#treePolicy). 
 It is used to define an &epsilon;-greedy exploration policy. I.e. with probability of exploreEpsilon a random decision will be taken at each node instead of using the EXP3 or Regret Matching formulae.
+
+## Computational Budget
+MCTS (and RMHC) support three types of computational budget, with the following parameters:
+
+#### budgetType
+
+* `BUDGET_TIME` means we have N milliseconds of elapsed wall time to make each decision.
+* `BUDGET_FM_CALLS` means we have N forward model calls to make each decision.
+* `BUDGET_ITERATIONS` means we have N iterations of MCTS to make each decision.
+
+The former two are the most common for comparison of different algorithms. For cross-game comparison it may be better to use a forward model budget as different games can have widely varying forward model efficiencies.
+
+#### timeBudget
+Used only if budgetType is `BUDGET_TIME'.
+#### fmCallsBudget
+Used only if budgetType is `BUDGET_FM_CALLS`.
+#### iterationsBudget
+Used only if budgetType is `BUDGET_ITERATIONS`.
+
+#### breakMS
+Given a `timeBudget`, this will break off processing this number of milliseconds before the timer actually elapses. This is to cater for games that Disqualify an entrant if they take longer than the budgeted time to make a decision. If this is not implemented, then just set this to zero.
