@@ -26,7 +26,7 @@ All the games have a basic scoring function implemented which can be accessed by
 
 To use one of these agents with a custom heuristics, just supply it in the constructor: `players.add(new OSLAPlayer(new CustomHeuristics())`, or as part of the Parameters (for MCTS and RMHC). If no heuristic is provided, then the agent uses the default `getHeuristicScore` function from the game. When creating a new player the developer should take care of handling the custom Heuristics as the `AbstractPlayer` does not enforce its usage.
 
-All heuristics should ideally support the ITunableParameters interface, as this allows them to be easily tuned (see [Optimising an AI](../Optimising an AI)). See any of the existing Heuristics for examples to follow.
+All heuristics should ideally support the ITunableParameters interface, as this allows them to be easily tuned (see [Optimising an AI]("../Optimising an AI Player")). See any of the existing Heuristics for examples to follow.
 
 
 
