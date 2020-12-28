@@ -119,14 +119,15 @@ Each further entry in the main object is for one tunable parameter. It must have
 The value is then either a single value - which is then fixed for the optimisation run - or an array of all the values to be considered. 
 The example above includes all types of parameter for clarity. In particular note that where a parameter is an `enum`, then the different values are entered as Strings. These are converted to the `enum` of the same exact name (using `Enum.valueOf()`),
 
-#### Heuristic Tuning (recursive search spaces)
+### Heuristic tuning and recursive search spaces
+
+The json below indicates how a heuristic can be tuned alongside MCTS parameters. In this case one of the parameters of MCTS (`heuristic`) is itself a TunableParameter represented by a JSONObject.
 
 ```json
 {
 	"class":"players.mcts.MCTSParams",
 	"K" : 1.0,
-	"exploreEpsilon" : 0.3,
-	"rolloutLength" : 100,
+	"rolloutLength" : [0, 10, 100],
 	"maxTreeDepth" : 10,
 	"rolloutType" : "RANDOM",
 	"treePolicy" : "UCB"
@@ -151,3 +152,5 @@ The example above includes all types of parameter for clarity. In particular not
 	}
 }
 ```
+
+In this case all of the parameters with Arrays at all levels of recursion will be amalgamated into a single search space. It is also possible to have the same class (`games.dominion.DominionHeuristic`) used in two independent places - for example if we were to be simultaneously tuning one heuristic for the MCTS rollout evaluation, and another for an opponent model - as the parameters in each JSONObject are given their own namespace to avoid any clashes.
