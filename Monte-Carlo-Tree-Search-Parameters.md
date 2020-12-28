@@ -101,7 +101,7 @@ MCTS (and RMHC) support three types of computational budget, with the following 
 The former two are the most common for comparison of different algorithms. For cross-game comparison it may be better to use a forward model budget as different games can have widely varying forward model efficiencies.
 
 #### timeBudget
-Used only if budgetType is `BUDGET_TIME'.
+Used only if budgetType is `BUDGET_TIME`.
 #### fmCallsBudget
 Used only if budgetType is `BUDGET_FM_CALLS`.
 #### iterationsBudget
