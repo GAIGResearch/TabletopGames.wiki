@@ -119,5 +119,35 @@ Each further entry in the main object is for one tunable parameter. It must have
 The value is then either a single value - which is then fixed for the optimisation run - or an array of all the values to be considered. 
 The example above includes all types of parameter for clarity. In particular note that where a parameter is an `enum`, then the different values are entered as Strings. These are converted to the `enum` of the same exact name (using `Enum.valueOf()`),
 
+#### Heuristic Tuning (recursive search spaces)
 
-
+```json
+{
+	"class":"players.mcts.MCTSParams",
+	"K" : 1.0,
+	"exploreEpsilon" : 0.3,
+	"rolloutLength" : 100,
+	"maxTreeDepth" : 10,
+	"rolloutType" : "RANDOM",
+	"treePolicy" : "UCB"
+	"opponentTreePolicy" : "SelfOnly"
+  	"openLoop" : true,
+	"redeterminise" : true,
+	"budgetType" : "BUDGET_TIME",
+	"timeBudget" : 40,
+	"breakMS" : 0,
+	"heuristic" : { 
+		"class" : "games.dominion.DominionHeuristic",
+		"victoryPoints" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"treasureValue" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"actionCards" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"treasureInHand" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"actionCardsInHand" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"actionsLeft" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"buysLeft" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"provinceCount" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"duchyCount" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+		"estateCount" : [-1.0, -0.2, 0.0, 0.2, 1.0],
+	}
+}
+```
