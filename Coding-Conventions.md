@@ -8,10 +8,17 @@ To quote Donald Knuth
 As a guide to times for the next and copy methods, compare the games outlined below (an exhaustive list as of January 2021):
 
 |Game|Copy (ms)|Next(ms)|
-|---|---|---|
-| | |
+|---|--:|--:|
+|Diamant| 0.6| 0.33|
+|Dominion|2.9|0.62|
+|Exploding Kittens|2.5|0.42|
+|Colt Express|1.8|0.28|
+|Virus|1.8|0.59|
+|Uno|1.4|0.10|
+|Dots and Boxes|5.7|0.17|
+|Love Letter|0.7|0.16|
 
-These are example stats from a rather old desktop computer, but give rough order of magnitude. They are averages calculated with Random agent play using GameReport. Only bother optimising if your game differs significantly from these examples; and it will obviously always be dependent on the game complexity and number of mutable components that need to be copied/updated.
+These from a rather old desktop computer, but give rough order of magnitude. They are medians calculated with Random agent play using GameReport. Only bother optimising if your game differs significantly from these examples; and it will obviously always be dependent on the game complexity and number of mutable components that need to be copied/updated.
 
 ## Using lambdas, method references and streams
 One point of contention has been the relative performance of lambdas, method references and streams in code.
@@ -97,6 +104,8 @@ We then ran comparisons on two games.
 |---|--:|--:|--:|
 |DotsAndBoxes|3600|4100|10-15%|
 |LoveLetter|16000|18000|10-15%|
+
+The reported figures are median MCTS iterations conducted within the computational budget. The mean figure is warped by outliers of a small number of iterations (while the JVM warms up) and huge number of iterations at the end of a game, when we can easily run hundreds of thousands of iterations to decide on the final move. The median is robust to these outliers.
 
 ### Conclusion
 In this case we decided to convert the four relevant MCTS functions to the non-stream version. This is because even a 10% performance increase in a core method used by every game may be helpful.
