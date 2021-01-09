@@ -51,6 +51,7 @@ The table below reports the results. Eeach iteration
 Secondly, we converted the core MCTS algorithm to use/avoid streams completelely in three functions called multiple times in each iteration - namely to count the number of node visits, and the value of a node.
 
 ```java
+// Firstly two plain java functions
     private double actionTotValueV1(AbstractAction action, int playerId) {
         double retValue = 0.0;
         for (SingleTreeNodeNoStreams node : children.get(action)) {
@@ -60,10 +61,24 @@ Secondly, we converted the core MCTS algorithm to use/avoid streams completelely
         return retValue;
     }
 
+    private List<AbstractAction> unexpandedActionsV1() {
+        List<AbstractAction> retValue = new ArrayList<>();
+        for (AbstractAction action : actionsFromState) {
+            if(children.get(action) == null)
+                retValue.add(action);
+        }
+        return retValue;
+    }
+
+// and then their streamed/method referenced versions
     private double actionTotValueV2(AbstractAction action, int playerId) {
         return Arrays.stream(children.get(action))
                 .filter(Objects::nonNull)
                 .mapToDouble(n -> n.totValue[playerId])
                 .sum();
+    }
+
+    private List<AbstractAction> unexpandedActionsV2() {
+        return actionsFromState.stream().filter(a -> children.get(a) == null).collect(toList());
     }
 ```
