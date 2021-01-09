@@ -15,9 +15,9 @@ These are example stats from a rather old desktop computer, but give rough order
 
 ## Using lambdas, method references and streams
 One point of contention has been the relative performance of lambdas, method references and streams in code.
-
-[impact of closures in lambdas and method references](https://medium.com/@damian.kolasa/performance-implications-of-lambdas-and-method-references-when-mapping-a-stream-in-java-79f6e2da6806)
-[method ref or labda in a loop is bad mkay](https://ionutbalosin.com/2018/12/passing-thismethod-reference-within-a-loop-affects-performance/)
+See for example 
+[here](https://medium.com/@damian.kolasa/performance-implications-of-lambdas-and-method-references-when-mapping-a-stream-in-java-79f6e2da6806), or
+[here](https://ionutbalosin.com/2018/12/passing-thismethod-reference-within-a-loop-affects-performance/).
 
 Out of curiosity we ran some rough-and-ready benchmark tests to see how much we should care. 
 Firstly, we generated a list of 10,000 random integers and summed it using the three distinct implementations below:
@@ -88,3 +88,21 @@ Secondly, we therefore converted the core MCTS algorithm to use/avoid streams co
         return actionsFromState.stream().filter(a -> children.get(a) == null).collect(toList());
     }
 ```
+
+We then ran comparisons on two games.
+- Dots and Boxes with 1s of time per move, OSLA opponents, 4 players, Closed Loop MCTS, and no rollouts or redeterminisation. The lack of rollouts and usnig Closed Loop means that we do very little work in the forward model, and hence the computational work is concentrated in the MCTS algorithm itself.
+- Love Letter with 2s of time per move, random opponents, 4 players, Open Loop, Information Set MCTS but again with no rollouts.
+
+|Game|Stream Iter.|No Stream Iter|Gain|
+|---|--:|--:|--:|
+|DotsAndBoxes|3600|4100|10-15%|
+|LoveLetter|16000|18000|10-15%|
+
+### Conclusion
+In this case we decided to convert the four relevant MCTS functions to the non-stream version. This is because even a 10% performance increase in a core method used by every game may be helpful.
+However, in general, using a more functional, stream-based style benefits from:
+- clearer code
+- more concise code
+- less error-prone code
+
+And outside of this quite specific core the decision would have gone the other way. So, knock yourself out with streams and lambdas and only bother optimising if there may actually be a problem.
