@@ -39,16 +39,22 @@ Firstly, we generated a list of 10,000 random integers and summed it using the t
         return retValue;
     }
 ```
-The table below reports the results. Eeach iteration 
-|Iteration|Simple Java|Method Reference|Lambda|
-|---|---|---|---|
-|1|
-|2|
-|3|
-|4|
-|5|
+The table below reports the results in microseconds. 
+Several iterations were run so that initial transients as the JVM warmed up could be accounted for.
+|Iteration|Simple Java|Method Ref.|Lambda|
+|---|--:|--:|--:|
+|1|736|6445|1401|
+|2|419|167|159|
+|3|110|151|147|
+|4|82|149|148|
+|5|81|152|145|
+|6|82|142|154|
 
-Secondly, we converted the core MCTS algorithm to use/avoid streams completelely in three functions called multiple times in each iteration - namely to count the number of node visits, and the value of a node.
+This shows that once the JVM has optimised (at runtime) for the code patterns, then the non-stream approach is 40-50% faster.
+It is also noticeable that the java code 'warms up' faster, implying that the JVM has to do less funky runtime optimisation - which makes sense. This latter point is not that relevant, as in this context it is *only* bits of code called frequently enough to be fully runtime-optimised that we should really consider optimising.
+This test is highly abstract and does not do anything as complex as real game code.
+
+Secondly, we therefore converted the core MCTS algorithm to use/avoid streams completely in three functions called multiple times in each iteration - namely to count the number of node visits, and the value of a node, and find all unexpanded nodes.
 
 ```java
 // Firstly two plain java functions
