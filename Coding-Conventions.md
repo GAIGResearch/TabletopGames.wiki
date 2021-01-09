@@ -19,7 +19,8 @@ One point of contention has been the relative performance of lambdas, method ref
 [impact of closures in lambdas and method references](https://medium.com/@damian.kolasa/performance-implications-of-lambdas-and-method-references-when-mapping-a-stream-in-java-79f6e2da6806)
 [method ref or labda in a loop is bad mkay](https://ionutbalosin.com/2018/12/passing-thismethod-reference-within-a-loop-affects-performance/)
 
-Out of curiosity we ran some rough-and-ready benchmark tests to see how much we should care.
+Out of curiosity we ran some rough-and-ready benchmark tests to see how much we should care. 
+Firstly, we generated a list of 10,000 random integers and summed it using the three distinct implementations below:
 
 ```java
     double useMethodReference(List<Number> input) {
@@ -36,5 +37,33 @@ Out of curiosity we ran some rough-and-ready benchmark tests to see how much we 
             retValue += n.doubleValue();
         }
         return retValue;
+    }
+```
+The table below reports the results. Eeach iteration 
+|Iteration|Simple Java|Method Reference|Lambda|
+|---|---|---|---|
+|1|
+|2|
+|3|
+|4|
+|5|
+
+Secondly, we converted the core MCTS algorithm to use/avoid streams completelely in three functions called multiple times in each iteration - namely to count the number of node visits, and the value of a node.
+
+```java
+    private double actionTotValueV1(AbstractAction action, int playerId) {
+        double retValue = 0.0;
+        for (SingleTreeNodeNoStreams node : children.get(action)) {
+            if (node != null)
+                retValue += node.totValue[playerId];
+        }
+        return retValue;
+    }
+
+    private double actionTotValueV2(AbstractAction action, int playerId) {
+        return Arrays.stream(children.get(action))
+                .filter(Objects::nonNull)
+                .mapToDouble(n -> n.totValue[playerId])
+                .sum();
     }
 ```
