@@ -7,7 +7,7 @@ To quote Donald Knuth
 
 As a guide to times for the next and copy methods, compare the games outlined below (an exhaustive list as of January 2021):
 
-|Game|Copy (ms)|Next(ms)|
+|Game|Copy (&mu;s)|Next(&mu;s)|
 |---|--:|--:|
 |Diamant| 0.6| 0.33|
 |Dominion|2.9|0.62|
