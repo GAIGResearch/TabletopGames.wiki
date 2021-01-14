@@ -13,3 +13,5 @@
      - [MCTS detail](https://github.com/GAIGResearch/TabletopGames/wiki/Monte-Carlo-Tree-Search-Parameters)
   - [Creating an AI Player](https://github.com/martinballa/TabletopGames/wiki/Creating-an-AI-Player)
   - [Optimising an AI Player](https://github.com/martinballa/TabletopGames/wiki/Optimising-an-AI-Player)
+- Design ideas
+  - [Deck Visibility](https://github.com/GAIGResearch/TabletopGames/wiki/Deck-Visibility-Mode)
