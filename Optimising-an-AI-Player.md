@@ -107,7 +107,7 @@ For these situations a JSON file can be used to define the search space used by 
 	"treePolicy" : ["UCB", "EXP3", "AlphaGo", "RegretMatching"],
 	"opponentTreePolicy" : ["SelfOnly", "Paranoid"],
 	"fmCallsBudget" : 4000,
-	"timeBudget" : 40,
+	"budget" : 40,
 	"epsilon" : 1e-6,
 	"breakMS" : 0,
 	"exploreEpsilon" : [0.01, 0.03, 0.1, 0.3]
@@ -135,7 +135,7 @@ The json below indicates how a heuristic can be tuned alongside MCTS parameters.
   	"openLoop" : true,
 	"redeterminise" : true,
 	"budgetType" : "BUDGET_TIME",
-	"timeBudget" : 40,
+	"budget" : 40,
 	"breakMS" : 0,
 	"heuristic" : { 
 		"class" : "games.dominion.DominionHeuristic",
