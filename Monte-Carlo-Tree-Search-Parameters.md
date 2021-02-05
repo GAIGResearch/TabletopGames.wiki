@@ -100,12 +100,8 @@ MCTS (and RMHC) support three types of computational budget, with the following 
 
 The former two are the most common for comparison of different algorithms. For cross-game comparison it may be better to use a forward model budget as different games can have widely varying forward model efficiencies.
 
-#### timeBudget
-Used only if budgetType is `BUDGET_TIME`.
-#### fmCallsBudget
-Used only if budgetType is `BUDGET_FM_CALLS`.
-#### iterationsBudget
-Used only if budgetType is `BUDGET_ITERATIONS`.
+#### budget
+Sets the N used in budgetType above.
 
 #### breakMS
-Given a `timeBudget`, this will break off processing this number of milliseconds before the timer actually elapses. This is to cater for games that Disqualify an entrant if they take longer than the budgeted time to make a decision. If this is not implemented, then just set this to zero.
+When using `BUDGET_TIME`, this will break off processing this number of milliseconds before the timer actually elapses. This is to cater for games that Disqualify an entrant if they take longer than the budgeted time to make a decision. If this is not implemented, then just set this to zero.
