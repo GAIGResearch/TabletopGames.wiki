@@ -9,14 +9,14 @@ As a guide to times for the next and copy methods, compare the games outlined be
 
 |Game|Copy (&mu;s)|Next(&mu;s)|
 |---|--:|--:|
-|Diamant| 0.6| 0.33|
-|Dominion|2.9|0.62|
-|Exploding Kittens|2.5|0.42|
-|Colt Express|1.8|0.28|
-|Virus|1.8|0.59|
-|Uno|1.4|0.10|
-|Dots and Boxes|5.7|0.17|
-|Love Letter|0.7|0.16|
+|Diamant| 6| 3.3|
+|Dominion|29| 6.2|
+|Exploding Kittens|25|4.2|
+|Colt Express|18|2.8|
+|Virus|18|5.9|
+|Uno|14|1.0|
+|Dots and Boxes|57|1.7|
+|Love Letter|7.0|1.6|
 
 These from a rather old desktop computer, but give rough order of magnitude. They are medians calculated with Random agent play using GameReport. Only bother optimising if your game differs significantly from these examples; and it will obviously always be dependent on the game complexity and number of mutable components that need to be copied/updated.
 
