@@ -16,7 +16,7 @@ As a guide to times for the next and copy methods, compare the games outlined be
 |Virus|18|5.9|
 |Uno|14|1.0|
 |Dots and Boxes|57|1.7|
-|Love Letter|7.0|1.6|
+|Love Letter|7|1.6|
 
 These from a rather old desktop computer, but give rough order of magnitude. They are medians calculated with Random agent play using GameReport. Only bother optimising if your game differs significantly from these examples; and it will obviously always be dependent on the game complexity and number of mutable components that need to be copied/updated.
 
