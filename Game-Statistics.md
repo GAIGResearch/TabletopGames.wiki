@@ -1,4 +1,4 @@
-|FullGame|PlayerType|Players|Copy (&mu;s)|ScoreMean|Next (&mu;s)|HiddenInfoMax|Decisions|Decisions_sd|StateSizeMean|StateSizeMean_sd|ScoreDelta|ActionSpaceKurtosis|HiddenInfoMean|HiddenInfoMean_sd|HiddenInfoStart|ActionSpaceMax|StateSizeStart|StateSizeMax|HiddenInfoMin|ActionSpaceMean|ActionSpaceMean_sd|StateSizeMin|ActionSpaceSkew|
+|Game|Player|Players|Copy (&mu;s)|Score (Mean)|Next (&mu;s)|HiddenInfo (Max) |Decisions|Decisions (Coeff Var)|StateSize (Mean)|StateSize (Coeff Var)|Score (Delta)|ActionSpace (Kurtosis)|HiddenInfo (Mean)|HiddenInfo (Coeff Var)|HiddenInfo (Start)|ActionSpace (Max)|StateSize (Start)|StateSize (Max)|HiddenInfo (Min)|ActionSpace (Mean)|ActionSpace (Coeff Var)|StateSize (Min)|ActionSpace (Skew)|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Pandemic|RND|2|1010|0|6.8|0.535|29.5|2.62|170|0.113|0|9.13|0.474|0.00445|0.515|97.8|171|171|0.413|21.4|7.15|169|2.32|
 | Pandemic|RND|3|999|0|5.09|0.516|43.2|6.67|170|0.238|0|19.9|0.44|0.0154|0.509|241|171|171|0.325|26.9|12.8|168|3.92|
