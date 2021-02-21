@@ -3,6 +3,7 @@
 - [Running the Framework](https://github.com/martinballa/TabletopGames/wiki/Running-the-Framework)
 - Games
   - [Implemented Games](https://github.com/martinballa/TabletopGames/wiki/Implemented-Games)
+  - [Game Statistics](https://github.com/GAIGResearch/TabletopGames/wiki/Game-Statistics)
   - [Creating a New Game](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-First-Steps)
      - [Basic Information & Data](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-basic-game-information-and-data)
      - [Core Classes](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-core-classes)
