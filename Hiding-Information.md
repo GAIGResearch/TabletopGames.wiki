@@ -29,6 +29,8 @@ When implementing an Agent:
  1) Remember that although you can interrogate GS to see hidden information in an opponent's hand or elsewhere, this is entirely random. 
  2) If you want to get another determinisation, you can call `_copy(playerId)` again. This for example is what Information Set MCTS does on each iteration.
 
+---
+## Points to Note
 There are a few flies in the ointment (or opportunities for future work):
 - AbstractGameState retains a History of all actions taken so far. This History is written from the perspective of the player taking the action and may therefore refer to information hidden to others. The purpose of the History is to ease debugging and GUI display, and *not* to be used to define the state. For this reason the History is wiped when redeterminising a state in a competition.
 - Currently there is no facility to define a specific reduced information set for an item; it is either known or unknown. This is an issue for future development, probably via an enhancement to `PartialObservableDeck`. An example this would be required for is Hanabi, where we may know that a card is Blue, but not exactly which Blue card.
