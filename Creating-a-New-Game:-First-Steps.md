@@ -9,10 +9,11 @@ The diagram below is an overview of the classes to be implemented (in blue). The
     * The Forward Model 
     * The current Game State
 * GameState is the core. It holds all of the data that describes the current state of the game. 
-* ForwardModel complements GameState. It contains the logic of the game rules, and is used to advance the GameState by applying Actions to it.
+* ForwardModel complements GameState. It contains the logic of the game rules, and is used to advance the GameState by applying Actions to it. It is also responsible for generating the list of Actions that can be taken by the current player in a given GameState.
 * TurnOrder encapsulates the logic of determining the current (and next) player.
 * Components are things like a board, playing pieces, cards, decks of cards. Generally the framework-provided Components will suffice, but game-specific ones can be added where needed.
 * Parameters are static game settings, such as board size, number of players, rule variants being applied or the cost of buying a Dreadnought. They do not change *during* a game, but might differ between games.
+* Actions are the moves that Players make. When it is a Player's turn, Game will give them a copy of the current GameState and a list of Actions that can be taken. They pick one, return their choice, and then the ForwardModel will apply this to the master GameState to progress the game.
 
 To get started, create a new package for the game with the same name in the `games` package (e.g. `"games.foobar"`). Then follow these steps:
 
