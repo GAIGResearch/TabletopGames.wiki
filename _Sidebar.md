@@ -9,7 +9,7 @@
      - [Core Classes](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-core-classes)
      - [Dynamic Workflow](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-dynamic-workflow)
 - Coding Conventions
-  - [Performance](https://github.com/GAIGResearch/TabletopGames/wiki/Coding-Conventions)
+  - [Performance](https://github.com/GAIGResearch/TabletopGames/wiki/Performance)
   - [Hiding Information](https://github.com/GAIGResearch/TabletopGames/wiki/Hiding-Information)
 - AI
   - [Implemented AI Players](https://github.com/martinballa/TabletopGames/wiki/Implemented-Players)
