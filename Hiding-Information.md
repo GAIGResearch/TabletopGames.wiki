@@ -23,6 +23,7 @@ Beyond this the `PartialObservableDeck` Component provides a much richer interfa
 Hence, when implementing a Game ensure that you:
  1) Mark all Components with their Visibility status. (And use `PartialObservableDeck` for most situations where information is partially hidden, as it comes with a whole load of useful methods, such as shuffling all hidden items.)
  2) In the `_copy(int playerId)` method, take care to shuffle/randomise all information that is hidden from the perspective of `playerId`.
+ 3) Ensure you provide sufficient public `getXXX()` methods on the implemented GS so that an AI agent can get the information it needs/wants to make a decision. 
 
 When implementing an Agent:
  1) Remember that although you can interrogate GS to see what is in an opponent's hand, this is entirely random. 
@@ -32,5 +33,5 @@ There are a few flies in the ointment:
 - AbstractGameState retains a History of all actions taken so far. This History is written from the perspective of the player taking the action and may therefore refer to information hidden to others. The purpose of the History is to ease debugging and GUI display, and *not* to be used to define the state. For this reason the History is wiped when redeterminising a state in a competition.
 - Currently there is no facility to define a specific reduced information set for an item; it is either known or unknown. This is an issue for future development, probably via an enhancement to `PartialObservableDeck`. An example this would be required for is Hanabi, where we may know that a card is Blue, but not exactly which Blue card.
 - The redeterminisation of a GS does not need to result in a 'likely' set of data, just a theoretically possible one. There is no mechanism to apply a non-uniform posterior distribution that takes account, for example, of previous actions (in Poker a high bid is more likely to indicate good cards...this is completely ignored, and the redeterminisation may give two Aces to the player who just folded).
-
+- There are currently limited options to tweak the internals of a GS by an Agent as a default - if for example an AI Agent wants to enforce its own calculate posterior distribution over hidden information. This is entirely down to the game implemention.
  
