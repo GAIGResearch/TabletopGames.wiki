@@ -17,13 +17,13 @@ The diagram below is an overview of the classes to be implemented (in blue). The
 
 To get started, create a new package for the game with the same name in the `games` package (e.g. `"games.foobar"`). Then follow these steps:
 
-## Define basic game information and data
-
-[How-to](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-basic-game-information-and-data)
-
 ## Implement core classes
 
 [How-to](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-core-classes)
+
+## Define basic game information and data
+
+[How-to](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-basic-game-information-and-data)
 
 ## Implement game-specific actions and/or rules
 
