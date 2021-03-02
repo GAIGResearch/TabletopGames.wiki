@@ -27,3 +27,5 @@ Create a class (e.g. `"pandemic.PandemicConstants.java"`) that contains hashes o
 What are the phases of your game (that have different rules and/or actions available for the players)? e.g. main, player reactions, drawing cards etc.
 
 In your game state class, add an inner-class enum containing all of your game-specific phases (you can always make use of the public ones already available in `core.gamephase.DefaultGamePhase.java`). 
+
+If your game doesn't start in the "Main" phase, initialise the `gamePhase` variable in your `ForwardModel._setup()` accordingly.
