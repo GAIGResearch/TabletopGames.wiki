@@ -8,7 +8,9 @@
      - [Basic Information & Data](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-basic-game-information-and-data)
      - [Core Classes](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-core-classes)
      - [Dynamic Workflow](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-dynamic-workflow)
-  - [Coding Conventions](https://github.com/GAIGResearch/TabletopGames/wiki/Coding-Conventions)
+- [Coding Conventions]
+  - [Performance](https://github.com/GAIGResearch/TabletopGames/wiki/Coding-Conventions)
+  - [Hiding Information](https://github.com/GAIGResearch/TabletopGames/wiki/Hiding-Information)
 - AI
   - [Implemented AI Players](https://github.com/martinballa/TabletopGames/wiki/Implemented-Players)
      - [MCTS detail](https://github.com/GAIGResearch/TabletopGames/wiki/Monte-Carlo-Tree-Search-Parameters)
