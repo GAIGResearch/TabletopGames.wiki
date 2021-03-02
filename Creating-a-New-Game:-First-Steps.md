@@ -5,7 +5,7 @@ The diagram below is an overview of the classes to be implemented (in blue). The
 ![Key Class diagram](https://drive.google.com/uc?export=view&id=1qB13G6BdmT8qb3MEtubfDK942ypXfUGT)
 
 * Game: This is mostly just a container to tie everything else together and despite its name has very little game-specific code. All the real work is done in the default implementation in the framework. When a Game is run it holds
-    * The Players (implementations of the Player interface, whether Human or AI, detailed in [Implementing an AI](../Creating-an-AI-Player.md)
+    * The Players (implementations of the Player interface, whether Human or AI, detailed in [Implementing an AI](https://github.com/martinballa/TabletopGames/wiki/Creating-an-AI-Player)
     * The Forward Model 
     * The current Game State
 * GameState is the core. It holds all of the data that describes the current state of the game. 
