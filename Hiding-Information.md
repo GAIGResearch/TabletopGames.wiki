@@ -11,7 +11,7 @@ This is called by `Game` to get the current game state from the perspective of t
 
 The convention TAG uses is that the following points are true for any Game State (GS) that is fed to an Agent:
 * Any information the player knows is accurate in GS
-* Any information the player does not know is randomised in GS across all possible values (possible from the point of view of the player)
+* Any information the player does not know is randomised in GS across all possible values (possible from the point of view of the player that is)
 * Information is clearly marked in GS as to whether the player knows it accurately or not
 
 This means that the GS an Agent receives is a single 'determinisation' of the true state. It is important to realise that this means that the agent can freely look at the contents of the hidden hand of cards (for example) of another player, but cannot rely on this data being at all accurate.
@@ -27,5 +27,10 @@ Hence, when implementing a Game ensure that you:
 When implementing an Agent:
  1) Remember that although you can interrogate GS to see what is in an opponent's hand, this is entirely random. 
  2) If you want to get another determinisation, you can call `_copy(playerId)` again. This for example is what Information Set MCTS does on each iteration.
+
+There are a few flies in the ointment:
+- AbstractGameState retains a History of all actions taken so far. This History is written from the perspective of the player taking the action and may therefore refer to information hidden to others. The purpose of the History is to ease debugging and GUI display, and *not* to be used to define the state. For this reason the History is wiped when redeterminising a state in a competition.
+- Currently there is no facility to define a specific reduced information set for an item; it is either known or unknown. This is an issue for future development, probably via an enhancement to `PartialObservableDeck`. An example this would be required for is Hanabi, where we may know that a card is Blue, but not exactly which Blue card.
+- The redeterminisation of a GS does not need to result in a 'likely' set of data, just a theoretically possible one. There is no mechanism to apply a non-uniform posterior distribution that takes account, for example, of previous actions (in Poker a high bid is more likely to indicate good cards...this is completely ignored, and the redeterminisation may give two Aces to the player who just folded).
 
  
