@@ -6,8 +6,6 @@ Firstly create a branch or fork to keep the code in (with all the usual Github h
 
 Now create an initial sets of Classes as listed below (`FoobarGame, FoobarForwardModel, FoobarGameState, FoobarTurnOrder, FoobarParams`). At this stage these will be empty. We'll go through them one by one shortly to highlight the key required sections. 
 
-Add a diagram here of the relationships between these classes, plus Player, Action, Component.
-
 ### `FoobarForwardModel extends AbstractForwardModel`
 
 The rationale of the `ForwardModel` is that it contains the core game logic, while the `GameState` contains the underlying game data. Usually this means that `ForwardModel` is stateless, and this is a good principle to adopt, but as ever there will always be exceptions. 
