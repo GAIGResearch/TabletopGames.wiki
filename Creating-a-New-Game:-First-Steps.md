@@ -1,8 +1,20 @@
 This page describes what to implement in all of the classes required for a new game. If you prefer to read about a more dynamic approach to implementing a game (adding functionality incrementally in various classes), check out [this page](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-dynamic-workflow) instead.
 
+The diagram below is an overview of the classes to be implemented (in blue). The area of each box is a rough guide to the relative amount of effort for an 'average' game. 
+
 ![Key Class diagram](https://drive.google.com/uc?export=view&id=1qB13G6BdmT8qb3MEtubfDK942ypXfUGT)
 
-To get started, create a new package for the game with the same name in the `games` package (e.g. `"games.pandemic"`). Then follow these steps:
+* Game: This is mostly just a container to tie everything else together and despite its name has very little game-specific code. All the real work is done in the default implementation in the framework. When a Game is run it holds
+    * The Players (implementations of the Player interface, whether Human or AI, detailed in [Implementing an AI]())
+    * The Forward Model 
+    * The current Game State
+* GameState is the core. It holds all of the data that describes the current state of the game. 
+* ForwardModel complements GameState. It contains the logic of the game rules, and is used to advance the GameState by applying Actions to it.
+* TurnOrder encapsulates the logic of determining the current (and next) player.
+* Components are things like a board, playing pieces, cards, decks of cards. Generally the framework-provided Components will suffice, but game-specific ones can be added where needed.
+* Parameters are static game settings, such as board size, number of players, rule variants being applied or the cost of buying a Dreadnought. They do not change *during* a game, but might differ between games.
+
+To get started, create a new package for the game with the same name in the `games` package (e.g. `"games.foobar"`). Then follow these steps:
 
 ## Define basic game information and data
 
