@@ -26,6 +26,14 @@ Rules extend the `core.engine.RuleNode.java` abstract class (or any of the gener
 - Implement things.
 - Use visualisation.
 
+## Implement a GUI (optional)
+
+For easily getting your game up and running, simply create an instance of the **`gui.PrototypeGUI.java`** class to use directly with your game. This gives functionality for observing game state information, components in the game state and interaction with the game (if a `HumanGUIPlayer` is added) through a list of all available actions.
+
+For further customization, create a class (e.g. `"pandemic.PandemicGUI.java"`) extending the `core.AbstractGUI.java` class and put together JPanels to display all of your components (have a look at the `pandemic.gui` package for an example).
+
+You can make use of generic functionality already provided in the super GUI class to add the game state information panel already defined, or the buttons that allow humans to immediately interact with the game (a HumanPlayer should be included when running for interactive functionality to work).
+
 ## Run!
 
 Run your *Game.main method (or check out [more ways of running the framework](https://github.com/martinballa/TabletopGames/wiki/Running-the-Framework))!
