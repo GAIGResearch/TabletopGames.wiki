@@ -14,10 +14,6 @@ Does your game need data? What data does the game rely on? e.g. card effects, ti
  - Set up one json file for each component type (component classes can read these automatically - check the examples in the `data/pandemic` folder); or implement your own file format and data reading class.
  - Add a class that will store all of the data read from these files (e.g. `"pandemic.PandemicData.java"`), extending the `core.AbstractGameData.java` abstract class.
 
-# **TurnOrder**
-
-What is the order the players are going to execute their actions in? The package `core.turnorder` contains several generic options with default functionality, which can be overriden in subclasses (or used as-is).
-
 # **Constants** 
 
 Create a class (e.g. `"pandemic.PandemicConstants.java"`) that contains hashes of string keys for the game, definitions of categorical variables or any other game-specific constant definitions. Use these throughout the game for better efficiency.
