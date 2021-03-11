@@ -15,7 +15,9 @@ The diagram below is an overview of the classes to be implemented (in blue). The
 * Parameters are static game settings, such as board size, number of players, rule variants being applied or the cost of buying a Dreadnought. They do not change *during* a game, but might differ between games.
 * Actions are the moves that Players make. When it is a Player's turn, Game will give them a copy of the current GameState and a list of Actions that can be taken. They pick one, return their choice, and then the ForwardModel will apply this to the master GameState to progress the game.
 
-To get started, create a new package for the game with the same name in the `games` package (e.g. `"games.foobar"`). Then follow these steps:
+A list of the games currently implemented, with notable features in their technical implementation can be found [here](https://github.com/GAIGResearch/TabletopGames/wiki/Implemented-Games). A good idea is to look through the code of an existing game that most closely reflects the one you want to implement.
+
+Then, create a new package for the game with the same name in the `games` package (e.g. `"games.foobar"`). Then follow these steps:
 
 ## Implement core classes
 
