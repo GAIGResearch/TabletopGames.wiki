@@ -1,5 +1,18 @@
 
-There are currently 7 games implemented in the framework, varying from very simple test games (_Tic Tac Toe_) to complex strategy games (_Pandemic_), as well as different challenges for AI players. All implemented games can be found in the `games` package, each registered in the `games.GameType` class; this class allows specifying properties for each game, so that games with a specific property can be automatically listed for experiments (e.g. users could run AI players on all games with the "cooperative" tag). We highlight next some particularities of the games currently implemented in the framework.
+There are currently 9 games implemented in the framework, varying from very simple test games (_Tic Tac Toe_) to complex strategy games (_Pandemic_), as well as different challenges for AI players. All implemented games can be found in the `games` package, each registered in the `games.GameType` class; this class allows specifying properties for each game, so that games with a specific property can be automatically listed for experiments (e.g. users could run AI players on all games with the "cooperative" tag). We highlight next some particularities of the games currently implemented in the framework.
+
+|Game|Code Size|Actions|Turn Order|Notable Features|
+|---|---|---|---|---|
+|[Tic Tac Toe](#Tic-Tac-Toe)|533|1|Standard|2 players, perfect information|
+|[Dots And Boxes](#Dots-And-Boxes)|475|1|Standard|2-4 players, perfect information|
+|[Diamant](#Diamant)|798|3|Simultaneous Move|The main action is decided simultaneously by all players, which means that the copy() method must hide this information when asking a player for their turn.|
+|[Uno](#Uno)|1133|2|Standard|Turn Order can skip players and reverse direction. Introduces shuffling of hidden information on copy() - this applies to all later games on this list too.|
+|[Love Letter](#Love-Letter)|1332|11|Standard|Many of the actions provide partial information to players. The first game on this list that uses PartialObservableDecks|
+|[Exploding Kittens](#Exploding-Kittens)|1561|11|Standard|Has no direct 'score', but last player standing wins. The Forward Model implements an ActionStack to keep track of interrupt actions ('Nopes') that can be played to cancel a just-played action. We would not recommend you copy this pattern, but instead use the IExtendedSequence framework that was introduced later (see Dominion)|
+|[Virus!](#Virus!)|1668|13|Standard|Uses some custom Components.|
+|[Colt Express](#Colt-Express)|3178|16|Bespoke|First game on this list with two distinct Phases with multiple actions in each (Planning phase, followed by Stealing phase). There is as a result much more logic in the Turn Order implementation. also uses some custom Components to represent the train compartments.|
+|[Pandemic](#Pandemic)|3358|11|Bespoke|Co-operative game that uses the [Dynamic Workflow](https://github.com/GAIGResearch/TabletopGames/wiki/Creating-a-New-Game:-dynamic-workflow) framework to define rules and the flow of play. Considerable logic now held in Turn Order.|
+|[Dominion](#Dominion)|5757|30|Bespoke|Deck-building card game where a player can take several actions on their turn, which is also split into distinct phases. Some actions give other players the opportunity to play their own actions/interrupt before control passes back. Uses the IExtendedSequence framework extensively so that the logic for each action is cleanly encapsulated in one Class.|
 
 # [Tic Tac Toe](https://boardgamegeek.com/boardgame/11901/tic-tac-toe)
 Players alternate placing their symbol in a NxN grid until one player completes a line, column or diagonal and wins the game; if all cells in the grid get filled up without a winner, the game is a draw.
