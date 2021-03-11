@@ -1,10 +1,10 @@
 
 There are currently 9 games implemented in the framework, varying from very simple test games (_Tic Tac Toe_) to complex strategy games (_Pandemic_), as well as different challenges for AI players. All implemented games can be found in the `games` package, each registered in the `games.GameType` class; this class allows specifying properties for each game, so that games with a specific property can be automatically listed for experiments (e.g. users could run AI players on all games with the "cooperative" tag). 
 
-The table below lists the current games in roughly ascending order of complexity. Code Size is the number of lines of code, and Actions is the number of different Classes that extend AbstractAction.
+The table below lists the current games in roughly ascending order of complexity. Lines is the number of lines of code, and Actions is the number of different Classes that extend AbstractAction.
 
-|Game|Code Size|Actions|Turn Order|Notable Features|
-|---|---|---|---|---|
+|Game|Lines|Actions|Turn Order|Notable Features|
+|---|--:|--:|---|---|
 |[Tic Tac Toe](#Tic-Tac-Toe)|533|1|Standard|2 players, perfect information|
 |[Dots And Boxes](#Dots-And-Boxes)|475|1|Standard|2-4 players, perfect information|
 |[Diamant](#Diamant)|798|3|Simultaneous Move|The main action is decided simultaneously by all players, which means that the copy() method must hide this information when asking a player for their turn.|
