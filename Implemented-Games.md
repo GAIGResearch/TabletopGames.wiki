@@ -1,5 +1,7 @@
 
-There are currently 9 games implemented in the framework, varying from very simple test games (_Tic Tac Toe_) to complex strategy games (_Pandemic_), as well as different challenges for AI players. All implemented games can be found in the `games` package, each registered in the `games.GameType` class; this class allows specifying properties for each game, so that games with a specific property can be automatically listed for experiments (e.g. users could run AI players on all games with the "cooperative" tag). We highlight next some particularities of the games currently implemented in the framework.
+There are currently 9 games implemented in the framework, varying from very simple test games (_Tic Tac Toe_) to complex strategy games (_Pandemic_), as well as different challenges for AI players. All implemented games can be found in the `games` package, each registered in the `games.GameType` class; this class allows specifying properties for each game, so that games with a specific property can be automatically listed for experiments (e.g. users could run AI players on all games with the "cooperative" tag). 
+
+The table below lists the current games in roughly ascending order of complexity. Code Size is the number of lines of code, and Actions is the number of different Classes that extend AbstractAction.
 
 |Game|Code Size|Actions|Turn Order|Notable Features|
 |---|---|---|---|---|
@@ -19,6 +21,9 @@ Players alternate placing their symbol in a NxN grid until one player completes 
 
 This is the simplest game included in the framework, meant to be used as a quick reference for the minimum requirements to get a game up and running.  Its implementation makes use of mostly default concepts and components, but it implements a scoring heuristic and a custom GUI for an easier interaction given the specific game mechanics.
 
+# [Dots And Boxes](https://en.wikipedia.org/wiki/Dots_and_Boxes)
+
+# [Diamant](https://boardgamegeek.com/boardgame/15512/diamant)
 
 # [Love Letter](https://boardgamegeek.com/boardgame/129622/love-letter)
 
@@ -64,3 +69,5 @@ Additionally, the unique abilities create asymmetric game-play where the overall
 _Pandemic_ is a complex cooperative board game for 2 to 4 players. The board represents a map of the world, where the major cities are connected by a graph structure. The game starts with four diseases breaking out in the world and the objective of the players is to cure all diseases, which keep spreading after each player's turn. At the beginning of the game, each player is assigned a unique role with special abilities and cards that can be used for travelling between cities, building research stations or curing diseases. If the players do not treat the diseases, they quickly spread to more cities leading to outbreaks. All players lose if they run out of cards in the draw deck, if too many outbreaks occur or if the disease spread too much. Special event cards are available to the players, which can be played anytime (even outside the player's turn). In each turn, the player can play up to 4 consecutive actions, with a changing action space (e.g. moving to a new city may result in new actions that the player can do there).
 
 To handle event cards and actions that require consent or reactions from other players, a reaction system has been implemented, so that a player can be asked to return an action  when needed. Pandemic also features partial observability, as the draw deck and the infection deck are not visible. This game employs the tree-structured rule system for handling its main game loop.
+
+# [Dominion](https://boardgamegeek.com/boardgame/36218/dominion)
