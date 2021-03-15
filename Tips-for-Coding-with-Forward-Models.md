@@ -96,3 +96,35 @@ public class DrawCard extends AbstractAction {
 ```
 
 ## Hashcode may be your friend
+
+Writing unit tests to check for safe copying can be tediously dull. And it's well-nigh impossible to check every single thing that might have been miscopied, or only trigger after several future actions.
+
+One useful tool for this is us the `hashcode()` and `equals()` contracts (and make very sure that you include all parts of an Object's state in these methods). If these are correctly implemented, then when writing standard unit tests it is very easy to add in a test to exhaustively check the correct copying of a state using the pattern shown in the example below.
+
+```java
+    @Test
+    public void placeMonkActionsGeneratedCorrectly() {
+        DiceMonasteryGameState state = (DiceMonasteryGameState) game.getGameState();
+
+        int startHash = state.hashCode();
+        DiceMonasteryGameState copy = (DiceMonasteryGameState) state.copy();
+        assertEquals(startHash, copy.hashCode());
+
+        List<AbstractAction> actions;
+
+        fm.next(state, new PlaceMonk(0, ActionArea.MEADOW));
+        actions = fm.computeAvailableActions(state);
+
+        int midHash = state.hashCode();
+        DiceMonasteryGameState midCopy = (DiceMonasteryGameState) state.copy();
+        assertEquals(midHash, midCopy.hashCode());
+        assertFalse(midHash == startHash);
+
+        fm.next(state, actions.get(0));
+
+        assertEquals(startHash, copy.hashCode());
+        assertFalse(startHash == state.hashCode());
+        assertEquals(midHash, midCopy.hashCode());
+        assertFalse(midHash == state.hashCode());
+    }
+```
