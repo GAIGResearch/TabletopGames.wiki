@@ -99,7 +99,11 @@ public class DrawCard extends AbstractAction {
 
 Writing unit tests to check for safe copying can be tediously dull. And it's well-nigh impossible to check every single thing that might have been miscopied, or only trigger after several future actions.
 
-One useful tool for this is us the `hashcode()` and `equals()` contracts (and make very sure that you include all parts of an Object's state in these methods). If these are correctly implemented, then when writing standard unit tests it is very easy to add in a test to exhaustively check the correct copying of a state using the pattern shown in the example below.
+One useful tool for this is us the `hashcode()` contract (and make very sure that you include all parts of an Object's state in the hashcode). If these are correctly implemented, then when writing standard unit tests it is very easy to add in a test to exhaustively check the correct copying of a state using the pattern shown in the example below.
+
+The idea is that:
+ 1) every time you copy a state, the hashcode before and after should be identical. 
+ 2) every time you apply next() to a copied state, its hashcode should change, but that of the state it is copied from should not (and vice versa)
 
 ```java
     @Test
@@ -128,3 +132,5 @@ One useful tool for this is us the `hashcode()` and `equals()` contracts (and ma
         assertFalse(midHash == state.hashCode());
     }
 ```
+
+With this pattern, every unit test written to test some element of new functionality can be adapted to also be a unit test to check safe copying and check for future accidental copying errors.
