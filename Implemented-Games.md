@@ -22,15 +22,18 @@ Players alternate placing their symbol in a NxN grid until one player completes 
 This is the simplest game included in the framework, meant to be used as a quick reference for the minimum requirements to get a game up and running.  Its implementation makes use of mostly default concepts and components, but it implements a scoring heuristic and a custom GUI for an easier interaction given the specific game mechanics.
 
 # [Dots And Boxes](https://en.wikipedia.org/wiki/Dots_and_Boxes)
+This uses the GridBoard component, like Tic Tac Toe, but can support more than 2 players and it uses the edges of the board instead of the squares. Each player takes it in turn to connect two orthogonally adjacent dots on a 5x5 grid. If their lines surround a box on all four sides, then they win a point. The game ends when all the edges have been drawn.
 
 # [Diamant](https://boardgamegeek.com/boardgame/15512/diamant)
+This is a push-your-luck game with simultaneous moves and hidden information. Each player decides simultaneously whether to stay in the Cave or exit. All players that exit on the same turn share the available treasure; those that stay in the mine potentially get greater future rewards, but get nothing on that round if the Cave collapses due to two identical Trap cards (one card is revealed after all players have decided).
+
+TAG always asks each player sequentially for their decision. To simulate the simultaneous move aspect, the information in GameState of decisions made by other players are removed when this is copied and passed to the next player to ensure that information is correctly hidden.
 
 # [Love Letter](https://boardgamegeek.com/boardgame/129622/love-letter)
 
 Each card represents a character, which in turn consists of a value and a unique effect. At the start of the game, each player holds one card. A second card is drawn at the beginning of each turn. Given the two cards in a player's hand, they choose one to be played. Card effects can target other players and may exclude them from the remaining game. After the last card of the deck has been drawn, the player with the highest valued card wins the current round. The first player who has won 5 rounds wins the game.
 
 The game features partial observability (opponent cards), asymmetric and changing player roles as well as a point system over multiple rounds.
-
 
 # [Uno](https://boardgamegeek.com/boardgame/2223/uno)
 
@@ -50,6 +53,8 @@ Players try to avoid drawing an exploding kitten card while collecting other use
 In contrast to previous games, _Exploding Kittens_ features an action stack in which players have the chance to react to cards played by other players using a _Nope_ card.
 A _Nope_ card cancels the most recent effect, but can itself be cancelled by another _Nope_ card.
 The turn order and action stack are realised by extending base-classes of the framework.
+
+Since Exploding Kittens was implemented, the core framework has been extended with the `IExtendedSequence` interface which should provide the need for future games to implement this Stack arrangement themselves (see [Dominion](#Dominion)).
 
 # [Colt Express](https://boardgamegeek.com/boardgame/158899/colt-express)
 
@@ -71,3 +76,15 @@ _Pandemic_ is a complex cooperative board game for 2 to 4 players. The board rep
 To handle event cards and actions that require consent or reactions from other players, a reaction system has been implemented, so that a player can be asked to return an action  when needed. Pandemic also features partial observability, as the draw deck and the infection deck are not visible. This game employs the tree-structured rule system for handling its main game loop.
 
 # [Dominion](https://boardgamegeek.com/boardgame/36218/dominion)
+Dominion is a deck-building game in which players start with basic cards, and then buy cards with better values and abilities to add to their deck. IT has the common structure of Euro-games of first needing to build an 'engine', and then using that engine to get victory points. A short-sighted strategy of buying victory points immediately will do very badly, against human players at least, and good agents need to learn the virtues of delayed gratification.
+
+The game makes extensive use of `IExtendedSequence` to deal with two common issues in games:
+
+ 1) ***Move Groups***
+This is where we have to make what is formally a single 'action', but one which makes sense to break up into a set of distinct decisions to avoid combinatorial explosions. An example in Dominion is where we have to discard 3 cards out of 6. This gives a total of 20 possible actions (6C3); but might be more tractable to consider as three distinct decisions - the first card to discard (out of 6), then the second (out of 5), and then the third (out of 4). This formally gives 120 options over the three decisions, but can be very helpful where there is clearly one best card to discard, which will focus MCTS rapidly on this as the first action. An example in Catan might be first deciding to what to build (Development Card, Settlement, or Road if you have cards for any of them), and then secondly deciding where to build it.
+
+ 2) ***Extended Actions***
+In Dominion we can have chains of decisions that cascade from each other. with other players interrupting in the sequence. For example if I play a 'Militia', each other player decides first whether to defend themselves with a Reaction card (which may in turn enable a whole set of further decision), or else discards down to a hand of three cards (their decision as to which to discard). This circulates round the table before I continue with my turn.
+This sort of thing is perfectly trackable within ForwardModel and TurnOrder, but directly it makes better design sense to encapsulate all this logic and tracking in one place (the AbstractAction) to prevent ForwardModel (or TurnOrder) becoming very bloated with lots of `if..then..else` style logic.
+
+See the [original proposal](https://github.com/GAIGResearch/TabletopGames/issues/134) for more details. 
