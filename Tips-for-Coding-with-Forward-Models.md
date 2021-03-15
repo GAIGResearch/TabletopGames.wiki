@@ -19,6 +19,6 @@ As a further advantage, copying a state with lots of immutable components is ver
 
 There is a downside to this however, and a reason that we do not go the whole functional hog and make `GameState` immutable. This is entirely plausible, but means that when we apply any `AbstractAction` that results in a change, we have to generate a whole new `GameState` as the successor state, leaving the old one unchanged. Generally speaking this is a bad idea as the performance hit of generating a new `GameState` is orders of magnitude larger than making a small change to internal mutable state. 
 
-As an illustration of this, have a look at the relative performance figures for the `next()` and `copy()` functions of various games on the [Performance](../Performance.md) page.
+As an illustration of this, have a look at the relative performance figures for the `next()` and `copy()` functions of various games on the [Performance](Performance.md) page.
 
 ## Hashcode may be your friend
