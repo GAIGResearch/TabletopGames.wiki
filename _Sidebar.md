@@ -9,7 +9,7 @@
      - [Basic Information & Data](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-basic-game-information-and-data)
      - [Dynamic Workflow](https://github.com/martinballa/TabletopGames/wiki/Creating-a-New-Game:-dynamic-workflow)
 - Coding Conventions
-  - [Tips for Forward Models](https://github.com/GAIGResearch/TabletopGames/wiki/ForwardModelCoding)
+  - [Tips for Forward Models](https://github.com/GAIGResearch/TabletopGames/wiki/Tips-for-Coding-with-Forward-Models)
   - [Hiding Information](https://github.com/GAIGResearch/TabletopGames/wiki/Hiding-Information)
   - [Performance](https://github.com/GAIGResearch/TabletopGames/wiki/Performance)
 - AI
